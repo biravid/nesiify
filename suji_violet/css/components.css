@@ -1,0 +1,1355 @@
+/* ==========================================================================
+   A LITTLE BIRTHDAY MAGIC - Components Architecture
+   Structural geometry, dimensions, positions, and layouts.
+   Visual themes are provided by css/themes/*.css
+   ========================================================================== */
+
+/* ==========================================================================
+   SCREEN 1: 3D Animated Gift Box Geometry
+   ========================================================================== */
+.gift-stage {
+  position: relative;
+  width: 280px;
+  height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1000px;
+  margin: 1.5rem auto 1.8rem;
+}
+
+.gift-aura {
+  position: absolute;
+  width: 240px;
+  height: 50px;
+  bottom: 10px;
+  border-radius: 50%;
+  filter: blur(12px);
+  animation: auraPulse 3s infinite ease-in-out;
+  pointer-events: none;
+}
+
+.gift-beam {
+  position: absolute;
+  bottom: 80px;
+  width: 140px;
+  height: 380px;
+  filter: blur(18px);
+  opacity: 0;
+  transform: scaleY(0);
+  transform-origin: bottom center;
+  transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.gift-beam.active {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+.gift-box {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  transform-style: preserve-3d;
+  cursor: pointer;
+  transition: transform 0.4s ease;
+  z-index: 2;
+}
+
+.gift-box:hover {
+  transform: translateY(-8px) rotateX(6deg) rotateY(-8deg);
+}
+
+/* Box Body */
+.box-body {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 140px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* Ribbons on Body */
+.ribbon-body-v {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 32px;
+  height: 100%;
+}
+
+.ribbon-body-h {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  width: 100%;
+  height: 32px;
+}
+
+/* Box Lid */
+.box-lid {
+  position: absolute;
+  top: 25px;
+  left: -8px;
+  width: 196px;
+  height: 48px;
+  border-radius: 14px;
+  transform-origin: top center;
+  transition: all 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 5;
+}
+
+.ribbon-lid-v {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 34px;
+  height: 100%;
+}
+
+/* 3D Ribbon Bow */
+.box-bow {
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bow-knot {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  z-index: 10;
+}
+
+.bow-loop-left, .bow-loop-right {
+  position: absolute;
+  top: 2px;
+  width: 36px;
+  height: 28px;
+  border-width: 4px;
+  border-style: solid;
+  border-radius: 50% 50% 10% 50%;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.bow-loop-left {
+  left: 6px;
+  transform: rotate(-30deg) skewX(-15deg);
+}
+
+.bow-loop-right {
+  right: 6px;
+  transform: scaleX(-1) rotate(-30deg) skewX(-15deg);
+}
+
+/* Animations triggered when opening */
+.gift-box.shaking {
+  animation: giftWiggle 0.6s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.gift-box.opened .box-lid {
+  transform: translateY(-80px) rotateX(75deg) rotateZ(-15deg) scale(0.9);
+  opacity: 0.85;
+}
+
+.gift-box.opened .box-bow {
+  transform: translateX(-50%) translateY(-20px) scale(0.6);
+  opacity: 0;
+  transition: all 0.4s ease;
+}
+
+/* ==========================================================================
+   SCREEN 2: Glowing Butterflies & Anticipation Cards
+   ========================================================================== */
+.butterflies-scene {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.butterfly {
+  position: absolute;
+  width: 44px;
+  height: 38px;
+  transform-style: preserve-3d;
+}
+
+.butterfly-wing {
+  position: absolute;
+  top: 0;
+  width: 22px;
+  height: 36px;
+  border-radius: 70% 30% 60% 40%;
+  transform-origin: right center;
+  animation: wingFlap 0.32s infinite alternate ease-in-out;
+}
+
+.butterfly-wing.right {
+  left: 20px;
+  transform-origin: left center;
+  transform: scaleX(-1);
+  animation-direction: alternate-reverse;
+}
+
+.bf-1 {
+  top: 18%;
+  left: 12%;
+  animation: butterflyFlight1 14s infinite ease-in-out;
+}
+
+.bf-2 {
+  top: 45%;
+  right: 15%;
+  animation: butterflyFlight2 16s infinite ease-in-out;
+  transform: scale(0.8);
+}
+
+.bf-3 {
+  bottom: 25%;
+  left: 20%;
+  animation: butterflyFlight3 18s infinite ease-in-out;
+  transform: scale(0.7);
+}
+
+/* Anticipation Card Lines */
+.anticipation-card {
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.anticipation-line {
+  font-family: var(--font-heading);
+  font-size: clamp(1.15rem, 3.2vw, 1.85rem);
+  letter-spacing: 0.05em;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.anticipation-line.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.anticipation-line .star-accent {
+  font-size: 1.1em;
+}
+
+.anticipation-climax {
+  font-family: var(--font-heading);
+  font-size: clamp(1.8rem, 4.8vw, 2.9rem);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  margin-top: 0.5rem;
+  opacity: 0;
+  transform: scale(0.92);
+  transition: all 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.anticipation-climax.visible {
+  opacity: 1;
+  transform: scale(1);
+  animation: glowShimmer 3.5s infinite ease-in-out;
+}
+
+/* ==========================================================================
+   SCREEN 3: 3D Birthday Cake & Floating Balloons
+   ========================================================================== */
+.cake-experience {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+}
+
+/* Floating Balloons */
+.balloons-side {
+  position: absolute;
+  top: -20px;
+  width: 120px;
+  height: 300px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.balloons-left {
+  left: 2%;
+}
+
+.balloons-right {
+  right: 2%;
+}
+
+.balloon {
+  position: absolute;
+  width: 52px;
+  height: 64px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  box-shadow: inset -6px -6px 12px rgba(0, 0, 0, 0.35),
+              inset 8px 8px 12px rgba(255, 255, 255, 0.4),
+              0 8px 20px rgba(0, 0, 0, 0.3);
+  animation: balloonFloat 4s infinite ease-in-out alternate;
+}
+
+.balloon::after {
+  content: '';
+  position: absolute;
+  bottom: -40px;
+  left: 50%;
+  width: 1px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.4);
+  transform-origin: top center;
+  animation: stringSway 3s infinite ease-in-out alternate;
+}
+
+.balloon-purple {
+  top: 10px;
+  left: 10px;
+}
+
+.balloon-gold {
+  top: 80px;
+  left: 45px;
+  animation-delay: -1.5s;
+  width: 46px;
+  height: 56px;
+}
+
+.balloon-lavender {
+  top: 25px;
+  right: 15px;
+  animation-delay: -2s;
+}
+
+/* 3D Cake Structure */
+.cake-stage {
+  position: relative;
+  width: 290px;
+  height: 250px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  margin: 1rem auto 1.5rem;
+}
+
+/* Cake Pedestal Stand */
+.cake-plate {
+  position: absolute;
+  bottom: 0;
+  width: 280px;
+  height: 24px;
+  border-radius: 50%;
+}
+
+/* Bottom Tier */
+.tier-bottom {
+  position: relative;
+  width: 230px;
+  height: 72px;
+  border-radius: 14px 14px 20px 20px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.gold-filigree {
+  position: absolute;
+  bottom: 6px;
+  left: 0;
+  width: 100%;
+  height: 8px;
+  opacity: 0.75;
+}
+
+.frosting-drips-bottom {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 22px;
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* Middle Tier */
+.tier-middle {
+  position: relative;
+  width: 175px;
+  height: 62px;
+  border-radius: 12px 12px 16px 16px;
+  margin-bottom: -6px;
+  overflow: hidden;
+  z-index: 3;
+}
+
+.frosting-drips-middle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 18px;
+  border-radius: 0 0 10px 10px;
+}
+
+.pearl-piping {
+  position: absolute;
+  bottom: 4px;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background-size: 10px 6px;
+  background-repeat: repeat-x;
+}
+
+/* Top Tier */
+.tier-top {
+  position: relative;
+  width: 125px;
+  height: 52px;
+  border-radius: 10px 10px 14px 14px;
+  margin-bottom: -6px;
+  z-index: 4;
+}
+
+.frosting-drips-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 14px;
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* 5 Birthday Candles */
+.candles-container {
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 130px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.candle {
+  position: relative;
+  width: 10px;
+  height: 38px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.candle-stick {
+  width: 10px;
+  height: 38px;
+  border-radius: 4px 4px 1px 1px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.candle-wick {
+  width: 2px;
+  height: 7px;
+  background: #333;
+  margin-bottom: -2px;
+}
+
+/* Candle Flame */
+.candle-flame {
+  position: absolute;
+  top: -24px;
+  left: 50%;
+  transform: translateX(-50%) scale(0);
+  width: 14px;
+  height: 24px;
+  border-radius: 50% 50% 20% 20% / 60% 60% 40% 40%;
+  transform-origin: bottom center;
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  opacity: 0;
+}
+
+.candle.lit .candle-flame {
+  transform: translateX(-50%) scale(1);
+  opacity: 1;
+  animation: candleFlicker 1.8s infinite ease-in-out;
+}
+
+.candle:nth-child(2).lit .candle-flame { animation-delay: -0.3s; }
+.candle:nth-child(3).lit .candle-flame { animation-delay: -0.6s; }
+.candle:nth-child(4).lit .candle-flame { animation-delay: -0.9s; }
+.candle:nth-child(5).lit .candle-flame { animation-delay: -1.2s; }
+
+/* Cake Reveal Content */
+.cake-reveal-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1rem;
+  animation: revealZoomIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.reveal-birthday-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.2rem, 5.5vw, 3.8rem);
+  font-weight: 900;
+  letter-spacing: 0.05em;
+}
+
+.reveal-birthday-subtitle {
+  font-size: clamp(1.05rem, 2.5vw, 1.35rem);
+  margin-bottom: 0.8rem;
+}
+
+/* ==========================================================================
+   SCREEN 4: Floating 3D Envelope & Handwritten Letter
+   ========================================================================== */
+.envelope-screen {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+}
+
+.envelope-pretitle {
+  font-family: var(--font-heading);
+  font-size: clamp(1rem, 2.6vw, 1.3rem);
+  letter-spacing: 0.08em;
+  margin-bottom: 1.5rem;
+}
+
+/* 3D Envelope Container */
+.envelope-container {
+  position: relative;
+  width: clamp(290px, 85vw, 380px);
+  height: 240px;
+  perspective: 1200px;
+  margin-bottom: 2rem;
+  cursor: pointer;
+  transition: transform 0.4s ease;
+}
+
+.envelope-container:hover {
+  transform: translateY(-5px);
+}
+
+.envelope-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+/* Envelope Back */
+.envelope-back {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  z-index: 1;
+}
+
+/* Envelope Flap */
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 52%;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transition: transform 0.8s cubic-bezier(0.34, 1.2, 0.64, 1);
+  z-index: 6;
+}
+
+.envelope-container.opened .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+/* Wax Seal */
+.wax-seal {
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border-width: 2px;
+  border-style: solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  transition: all 0.5s ease;
+  z-index: 8;
+}
+
+.envelope-container.opened .wax-seal {
+  transform: translateX(-50%) scale(0);
+  opacity: 0;
+}
+
+/* Envelope Pocket / Front Flaps */
+.envelope-pocket {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  clip-path: polygon(0 0, 50% 50%, 100% 0, 100% 100%, 0 100%);
+  border-radius: 16px;
+  z-index: 4;
+}
+
+/* Letter Sheet Tucked Inside initially */
+.letter-sheet {
+  position: absolute;
+  top: 15px;
+  left: 5%;
+  width: 90%;
+  height: 90%;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  transition: all 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 2;
+  overflow: hidden;
+}
+
+/* Expanded Reading Letter Card */
+.expanded-letter-card {
+  position: relative;
+  max-width: 650px;
+  width: 94%;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 24px;
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  z-index: 20;
+  text-align: left;
+  animation: letterExpandIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.letter-header-decor {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom-width: 1px;
+  border-bottom-style: solid;
+  padding-bottom: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+
+.letter-crest {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-skip-typing {
+  background: transparent;
+  border-width: 1px;
+  border-style: solid;
+  font-size: 0.8rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.letter-body {
+  font-family: var(--font-letter);
+  font-size: clamp(1.05rem, 2.5vw, 1.22rem);
+  line-height: 1.85;
+  min-height: 220px;
+}
+
+.letter-paragraph {
+  margin-bottom: 1.2rem;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.letter-signature {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-top: 1.5rem;
+}
+
+.typewriter-cursor {
+  display: inline-block;
+  font-weight: 700;
+  animation: cursorBlink 0.8s infinite;
+  margin-left: 2px;
+}
+
+/* ==========================================================================
+   SCREEN 5: Grand Finale Sky & Wishing Card
+   ========================================================================== */
+.finale-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  z-index: 10;
+  animation: finaleCardPop 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.finale-crown {
+  font-size: 2.2rem;
+  animation: floatSoft 3s infinite ease-in-out;
+}
+
+.finale-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.3rem, 6vw, 4rem);
+  font-weight: 900;
+  letter-spacing: 0.06em;
+}
+
+.finale-subtitle {
+  font-size: clamp(1.05rem, 2.7vw, 1.35rem);
+  line-height: 1.6;
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+.finale-climax {
+  font-family: var(--font-heading);
+  font-size: clamp(1.4rem, 3.8vw, 2.1rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  border-width: 1px;
+  border-style: solid;
+}
+
+.finale-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+
+/* ==========================================================================
+   INTERACTIVE FEATURE 1: Mystery Gifts
+   ========================================================================== */
+.mystery-gifts-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.mystery-gifts-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin: 1.2rem 0;
+  perspective: 1000px;
+}
+
+.mystery-box-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  outline: none;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+}
+
+.mystery-box-card:hover {
+  transform: translateY(-8px) scale(1.05);
+}
+
+.mystery-box-card.dimmed {
+  opacity: 0.35;
+  filter: grayscale(40%);
+  pointer-events: none;
+  transform: scale(0.92);
+}
+
+.mystery-box-label {
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  margin-top: 0.75rem;
+}
+
+.mystery-gift-box {
+  position: relative;
+  width: 110px;
+  height: 110px;
+  transform-style: preserve-3d;
+  transition: transform 0.4s ease;
+}
+
+.mystery-gift-box .m-box-body {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 85px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.mystery-gift-box .m-box-lid {
+  position: absolute;
+  top: 15px;
+  left: -5px;
+  width: 120px;
+  height: 30px;
+  border-radius: 10px;
+  transform-origin: top center;
+  transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 5;
+}
+
+.m-ribbon-v {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 100%;
+}
+
+.m-ribbon-h {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  width: 100%;
+  height: 20px;
+}
+
+.mystery-gift-box.shaking {
+  animation: giftWiggle 0.6s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.mystery-gift-box.opened .m-box-lid {
+  transform: translateY(-50px) rotateX(70deg) rotateZ(-10deg) scale(0.9);
+  opacity: 0.85;
+}
+
+.mystery-reveal-card {
+  max-width: 580px;
+  width: 92%;
+  padding: 1.25rem 1.75rem;
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-width: 1px;
+  border-style: solid;
+  border-radius: 18px;
+  text-align: center;
+  animation: revealZoomIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.mystery-reveal-text {
+  font-family: var(--font-letter);
+  font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+  line-height: 1.7;
+}
+
+/* ==========================================================================
+   INTERACTIVE FEATURE 2: Connect the Stars (Constellation)
+   ========================================================================== */
+.constellation-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.constellation-stage {
+  position: relative;
+  width: clamp(280px, 85vw, 420px);
+  height: clamp(260px, 50vh, 340px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-width: 1px;
+  border-style: solid;
+  border-radius: 24px;
+  overflow: hidden;
+  touch-action: none;
+}
+
+#constellation-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: crosshair;
+}
+
+.constellation-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.btn-constellation-auto {
+  background: transparent;
+  border-width: 1px;
+  border-style: solid;
+  font-size: 0.85rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.constellation-reveal-box {
+  padding: 1rem 1.5rem;
+  border-radius: 16px;
+  border-width: 1px;
+  border-style: solid;
+  animation: revealZoomIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.constellation-reveal-title {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  margin-bottom: 0.3rem;
+}
+
+.constellation-reveal-msg {
+  font-family: var(--font-letter);
+  font-size: 1.05rem;
+}
+
+/* ==========================================================================
+   INTERACTIVE FEATURE 3: Floating Wish Balloons
+   ========================================================================== */
+.wish-balloons-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.balloon-counter-badge {
+  border-width: 1px;
+  border-style: solid;
+  padding: 0.4rem 1.1rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.wish-balloons-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1.25rem;
+  width: 100%;
+  margin: 1rem 0;
+}
+
+.wish-balloon-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 120px;
+  max-width: 140px;
+  min-height: 150px;
+}
+
+.interactive-wish-balloon {
+  position: relative;
+  width: 58px;
+  height: 72px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  cursor: pointer;
+  box-shadow: inset -5px -5px 10px rgba(0, 0, 0, 0.35),
+              inset 6px 6px 10px rgba(255, 255, 255, 0.4),
+              0 8px 20px rgba(0, 0, 0, 0.35);
+  animation: balloonFloat 3.8s infinite ease-in-out alternate;
+  transition: transform 0.25s ease, filter 0.25s ease;
+  outline: none;
+}
+
+.interactive-wish-balloon:hover {
+  transform: translateY(-8px) scale(1.12);
+}
+
+.interactive-wish-balloon::after {
+  content: '';
+  position: absolute;
+  bottom: -32px;
+  left: 50%;
+  width: 1px;
+  height: 32px;
+  background: rgba(255, 255, 255, 0.4);
+  transform-origin: top center;
+  animation: stringSway 3s infinite ease-in-out alternate;
+}
+
+.wb-1 { animation-delay: 0s; }
+.wb-2 { animation-delay: -1.2s; }
+.wb-3 { animation-delay: -2.1s; }
+.wb-4 { animation-delay: -0.7s; }
+.wb-5 { animation-delay: -1.8s; }
+
+.interactive-wish-balloon.popped {
+  display: none !important;
+}
+
+.balloon-wish-card {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-width: 1px;
+  border-style: solid;
+  border-radius: 12px;
+  padding: 0.65rem 0.75rem;
+  font-family: var(--font-letter);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  text-align: center;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+  animation: revealZoomIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.balloons-complete-box {
+  border-width: 1px;
+  border-style: solid;
+  border-radius: 16px;
+  padding: 0.85rem 1.5rem;
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  animation: revealZoomIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ==========================================================================
+   INTERACTIVE FEATURE 4: Scratch to Reveal
+   ========================================================================== */
+.scratch-card-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 580px;
+  margin: 0 auto;
+}
+
+.scratch-stage {
+  position: relative;
+  width: clamp(290px, 88vw, 440px);
+  height: 220px;
+  border-radius: 20px;
+  overflow: hidden;
+  border-width: 1px;
+  border-style: solid;
+}
+
+.scratch-underlayer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  text-align: center;
+  border-radius: 20px;
+  box-sizing: border-box;
+}
+
+.scratch-underlayer-icon {
+  font-size: 1.8rem;
+  margin-bottom: 0.4rem;
+}
+
+.scratch-blessing-text {
+  font-family: var(--font-letter);
+  font-size: clamp(1rem, 2.5vw, 1.15rem);
+  line-height: 1.65;
+}
+
+#scratch-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: none;
+  z-index: 5;
+}
+
+.btn-scratch-fallback {
+  background: transparent;
+  border-width: 1px;
+  border-style: solid;
+  font-size: 0.85rem;
+  padding: 0.4rem 0.95rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.scratch-complete-badge {
+  border-width: 1px;
+  border-style: solid;
+  border-radius: 999px;
+  padding: 0.5rem 1.25rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  animation: revealZoomIn 0.5s ease both;
+}
+
+/* ==========================================================================
+   INTERACTIVE FEATURE 5: Birthday Fortune Generator (Crystal Orb)
+   ========================================================================== */
+.fortune-generator-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+.orb-stage {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0.75rem auto;
+}
+
+.fortune-crystal-orb {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  animation: floatSoft 3.5s infinite ease-in-out;
+}
+
+.fortune-crystal-orb:hover {
+  transform: scale(1.06);
+}
+
+.fortune-crystal-orb.channeling {
+  animation: orbChannel 0.9s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite;
+}
+
+.orb-ring {
+  position: absolute;
+  width: 180px;
+  height: 48px;
+  border-radius: 50%;
+  border-width: 1.5px;
+  border-style: solid;
+  transform: rotateX(72deg);
+  pointer-events: none;
+}
+
+.fortune-display-card {
+  max-width: 580px;
+  width: 92%;
+  padding: 1.35rem 1.75rem;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-width: 1px;
+  border-style: solid;
+  border-radius: 20px;
+  text-align: center;
+  animation: revealZoomIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.fortune-blessing-text {
+  font-family: var(--font-letter);
+  font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+  line-height: 1.7;
+}
+
+@keyframes orbChannel {
+  0% { transform: scale(1) rotate(0deg); }
+  25% { transform: scale(1.08) rotate(5deg); }
+  50% { transform: scale(1.04) rotate(-5deg); }
+  75% { transform: scale(1.1) rotate(4deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+/* ==========================================================================
+   Configurable Media & Photo Memories Styles
+   ========================================================================== */
+.custom-brand-logo {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  margin-right: 0.35rem;
+  vertical-align: middle;
+}
+
+.custom-profile-avatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--accent);
+  box-shadow: 0 0 20px var(--accent-glow);
+  margin: 0 auto 1.25rem auto;
+  display: block;
+}
+
+.custom-gift-preview {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 12px;
+  z-index: 5;
+}
+
+.custom-cake-preview {
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+  margin: 0 auto;
+  display: block;
+  position: relative;
+  z-index: 10;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.4));
+}
+
+.custom-envelope-preview {
+  width: 170px;
+  height: 130px;
+  object-fit: contain;
+  margin: 0 auto;
+  display: block;
+  position: relative;
+  z-index: 10;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.4));
+}
+
+.custom-finale-image {
+  max-width: 160px;
+  max-height: 160px;
+  border-radius: 16px;
+  object-fit: cover;
+  margin: 0.75rem auto 1rem auto;
+  display: block;
+  border: 2px solid var(--theme-glass-border);
+  box-shadow: 0 0 24px var(--accent-glow);
+}
+
+.photo-memories-wrapper {
+  margin: 1.5rem auto 1rem;
+  width: 100%;
+  max-width: 520px;
+  text-align: center;
+}
+
+.memories-title {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+  letter-spacing: 0.05em;
+}
+
+.memories-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  align-items: center;
+}
+
+.memory-card {
+  width: 110px;
+  height: 110px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--theme-glass-border);
+  box-shadow: var(--theme-glass-shadow);
+  background: var(--theme-glass-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.memory-card:hover {
+  transform: scale(1.06) rotate(1deg);
+}
+
+.memory-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}

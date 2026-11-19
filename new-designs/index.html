@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>A Universe for Ananya</title>
+  <meta name="description" content="A private interactive surprise experience created with love.">
+  <meta name="theme-color" content="#09090F">
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✦</text></svg>">
+
+  <!-- Typography: DM Serif Display & Manrope -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-theme="midnight-rose">
+
+  <!-- Background Particle Starfield Canvas -->
+  <canvas id="bg-canvas"></canvas>
+  <div class="ambient-glow-wrapper"></div>
+  <div class="film-grain"></div>
+
+  <!-- Camera Shutter Flash Overlay for Scene 06 -->
+  <div id="shutter-flash" class="shutter-flash"></div>
+
+  <!-- Main Viewport Container -->
+  <div class="app-viewport-wrapper">
+    <!-- Desktop Ambient Glow Backdrop -->
+    <div class="desktop-backdrop">
+      <div class="desktop-ambient-blur"></div>
+    </div>
+
+    <!-- Phone-Sized Experience Shell -->
+    <main class="experience-container" id="experience-container" role="main">
+
+      <!-- Top Story Progress Bar (Instagram-style segmented indicator) -->
+      <div class="story-progress-wrapper" id="story-progress-bar" aria-label="Story progress">
+        <!-- 20 segments generated dynamically via JavaScript -->
+      </div>
+
+      <!-- Ultra-Minimalist Top Utility Controls -->
+      <header class="top-controls-bar">
+        <div></div> <!-- Spacer, no top navbar or brand badge -->
+
+        <div class="top-actions-group">
+          <!-- Discreet Theme Switcher -->
+          <button class="minimal-pill-btn" id="theme-toggle-btn" title="Switch Atmosphere" aria-label="Switch atmosphere theme">
+            <span id="theme-icon" class="theme-dot"></span>
+            <span id="theme-label-text">Midnight Rose</span>
+          </button>
+
+          <!-- Audio Toggle with Soundwave -->
+          <button class="minimal-pill-btn" id="audio-toggle-btn" title="Toggle Sound" aria-label="Toggle sound">
+            <div class="audio-bars-icon">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <span id="audio-status-text">Audio</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Stage hosting all 20 scenes -->
+      <section class="scene-stage" id="scene-stage">
+
+        <!-- ==========================================
+             SCENE 01 — SECRET ENTRY
+             ========================================== -->
+        <article class="scene active" id="scene-01" data-scene="1">
+          <div class="entry-center-box">
+            <h1 class="entry-headline font-serif">A little something was made for you.</h1>
+            <button class="minimal-cta-btn glow-hover" id="btn-enter-universe" aria-label="Tap to enter">
+              TAP TO ENTER
+            </button>
+          </div>
+        </article>
+
+        <!-- ==========================================
+             SCENE 02 — SECRET PASSWORD
+             ========================================== -->
+        <article class="scene" id="scene-02" data-scene="2">
+          <div class="password-box">
+            <p class="scene-pre-title">Before we begin</p>
+            <h2 class="scene-hero-title font-serif">What’s our special number?</h2>
+            
+            <div class="pin-input-group" id="pin-container">
+              <input type="tel" maxlength="1" class="pin-digit" pattern="[0-9]*" inputmode="numeric" autofocus aria-label="Digit 1">
+              <input type="tel" maxlength="1" class="pin-digit" pattern="[0-9]*" inputmode="numeric" aria-label="Digit 2">
+              <input type="tel" maxlength="1" class="pin-digit" pattern="[0-9]*" inputmode="numeric" aria-label="Digit 3">
+            </div>
+
+            <p class="subtext-hint" id="password-hint-text">You know this one. ❤️</p>
+            <div class="password-feedback" id="password-feedback"></div>
+
+            <button class="minimal-cta-btn" id="btn-submit-password">
+              ENTER
+            </button>
+          </div>
+        </article>
+
+        <!-- ==========================================
+             SCENE 03 — CINEMATIC REVEAL
+             ========================================== -->
+        <article class="scene" id="scene-03" data-scene="3">
+          <div class="cinematic-reveal-box">
+            <p class="reveal-text-line" id="rev-line-1">Tonight…</p>
+            <p class="reveal-text-line" id="rev-line-2">isn’t about getting older.</p>
+            <p class="reveal-text-line" id="rev-line-3">It’s about YOU.</p>
+            <h1 class="reveal-text-line final-name text-gradient" id="rev-line-4">Happy Birthday, Ananya</h1>
+          </div>
+        </article>
+
+        <!-- ==========================================
+             SCENE 04 — HERO PHOTO (Movie Poster)
+             ========================================== -->
+        <article class="scene" id="scene-04" data-scene="4">
+          <img src="assets/images/hero.jpg" alt="Ananya" class="hero-image-backdrop ken-burns" id="hero-img">
+          <div class="hero-gradient-scrim"></div>
+          
+          <div class="hero-content-overlay">
+            <h1 class="hero-title font-serif" id="hero-headline">Happy Birthday, Ananya</h1>
+            <p class="hero-subtext">Someone really wanted to make today special.</p>
+            
+            <button class="minimal-link-btn" id="btn-hero-next">
+              <span>KEEP GOING ↓</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- ==========================================
+             SCENE 05 — COUNTDOWN
+             ========================================== -->
+        <article class="scene" id="scene-05" data-scene="5">
+          <div class="center-content-box">
+            <p class="scene-pre-title">The Big Moment</p>
+            <h2 class="countdown-editorial-title font-serif">Every Second Counts</h2>
+            <p class="subtext-hint" id="countdown-status-phrase">I’ll be waiting for midnight with you.</p>
+
+            <div class="countdown-minimal-grid" id="countdown-display">
+              <div class="countdown-cell">
+                <span class="countdown-val" id="cnt-days">02</span>
+                <span class="countdown-tag">DAYS</span>
+              </div>
+              <div class="countdown-separator">:</div>
+              <div class="countdown-cell">
+                <span class="countdown-val" id="cnt-hours">14</span>
+                <span class="countdown-tag">HOURS</span>
+              </div>
+              <div class="countdown-separator">:</div>
+              <div class="countdown-cell">
+                <span class="countdown-val" id="cnt-minutes">32</span>
+                <span class="countdown-tag">MINUTES</span>
+              </div>
+              <div class="countdown-separator">:</div>
+              <div class="countdown-cell">
+                <span class="countdown-val" id="cnt-seconds">18</span>
+                <span class="countdown-tag">SECONDS</span>
+              </div>
+            </div>
+
+            <button class="minimal-cta-btn" id="btn-countdown-next">
+              OUR STORY →
+            </button>
+          </div>
+        </article>
+
+        <!-- ==========================================
+             SCENE 06 — STORY INTRO
+             ========================================== -->
+        <article class="scene" id="scene-06" data-scene="6">
+          <div class="center-content-box">
+            <h2 class="story-intro-title font-serif">
+              But before the wishes…<br><br>
+              <span class="text-gradient">Let’s go back.</span>
+            </h2>
+            <button class="minimal-cta-btn glow-pulsing" id="btn-trigger-shutter" style="margin-top: 48px;">
+              REWIND TIME
+            </button>
+          </div>
+        </article>
+
+        <!-- ==========================================
+             SCENE 07 — MEMORY ONE (Film Diary)
+             ========================================== -->
+        <article class="scene" id="scene-07" data-scene="7">
+          <div class="memory-film-layout">
+            <div class="photo-art-frame" id="polaroid-1">
+              <div class="photo-container">
+                <img src="assets/images/memory1.jpg" alt="The Beginning" class="photo-asset">
+              </div>
+              <div class="photo-meta">
+                <span class="meta-tag">THE BEGINNING</span>
+                <span class="meta-date">Sept 14, 2021</span>
+              </div>
+            </div>
+
+            <p class="memory-diary-caption font-serif">
+              “I still remember this day because it was the first time you laughed at my terrible jokes. The whole crowded room faded away, and all I could see was your smile.”
+            </p>
+
+            <button class="minimal-link-btn" id="btn-memory1-next">
+              NEXT MEMORY →
+            </button>
+          </div>
+        </article>
+
+        <!-- ==========================================
+             SCENE 08 — MEMORY TWO (Film Diary)
+             ========================================== -->
+        <article class="scene" id="scene-08" data-scene="8">
+          <div class="memory-film-layout">
+            <div class="photo-art-frame tilted-right" id="polaroid-2">
+              <div class="photo-container">
+                <img src="assets/images/memory2.jpg" alt="Ooty Road Trip" class="photo-asset">
+              </div>
+              <div class="photo-meta">
+                <span class="meta-tag">THAT ONE UNFORGETTABLE DAY</span>
+                <span class="meta-date">Nilgiri Hills, Sunrise</span>
+              </div>
+            </div>
+
+            <p class="memory-diary-caption font-serif">
+              “Freezing winds, hot cardamom tea in paper cups, and your hair dancing across your face. We barely took any photos because we were too busy living it.”
+            </p>
+
+            <button class="minimal-link-btn" id="btn-memory2-next">
+              CONTINUE →
+            </button>
+          </div>
+        </article>
+
+        <!-- ==========================================
+             SCENE 09 — MEMORY THREE (Layered Photo Story)
+             ========================================== -->
+        <article class="scene" id="scene-09" data-scene="9">
+          <div class="center-content-box" style="width: 100%;">
+            <p class="scene-pre-title">Everyday Magic</p>
+            <h2 class="font-serif scene-heading-md">And somehow…<br><span style="font-size: 0.9em; font-weight: 300; color: var(--text-muted);">we collected all these little moments.</span></h2>
+
+            <div class="photos-layered-stack" id="stack-photos">
+              <div class="stack-item stack-left">
+                <img src="assets/images/memory3a.jpg" alt="Memory A">
+              </div>
+              <div class="stack-item stack-center">
+                <img src="assets/images/memory3b.jpg" alt="Memory B">
+              </div>
+              <div class="stack-item stack-right">
+                <img src="assets/images/memory3c.jpg" alt="Memory C">
+              </div>
+            </div>
+
+            <p class="font-serif" style="font-size: 1.15rem; color: var(--accent-gold); margin: 18px 0 24px; font-style: italic;">
+              “And I’d keep every single one.”
+            </p>
+
+            <button class="minimal-cta-btn" id="btn-memory3-next">
+              10 THINGS I LOVE →
+            </button>
+          </div>
+        </article>
+
+        <!-- ==========================================
+             SCENE 10 — 10 LITTLE THINGS (One Item Per Screen)
+             ========================================== -->
+        <article class="scene" id="scene-10" data-scene="10">
+          <div class="things-deck-container">
+            <div class="things-header">
+              <span class="things-progress-indicator" id="thing-counter-display">01 / 10</span>
+              <p class="scene-pre-title" style="margin-bottom:0;">10 little things I love about you</p>
+            </div>
+
+            <div class="thing-editorial-card" id="thing-current-card">
+              <div class="thing-num-watermark" id="thing-watermark">01</div>
+              <h2 class="thing-card-title font-serif" id="thing-title-display">Your genuine laugh</h2>
+              <p class="thing-card-description" id="thing-desc-display">The unguarded, crinkle-eyed laugh you do when something is genuinely hilarious.</p>
+            </div>
+
+            <div class="things-controls-row">
+              <button class="nav-arrow-btn" id="btn-prev-thing" aria-label="Previous reason">
+                ←
+              </button>
+              <button class="minimal-cta-btn flex-grow" id="btn-next-thing">
+                <span id="thing-action-label">NEXT REASON →</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- ==========================================
+             SCENE 11 — MINI QUIZ (Tactile & Playful)
+             ========================================== -->
+        <article class="scene" id="scene-11" data-scene="11">
+          <div class="quiz-container">
+            <div style="text-align: center; margin-bottom: 24px;">
+              <p class="scene-pre-title" id="quiz-progress-text">Question 1 of 3</p>
+              <h2 class="font-serif scene-heading-md">Let’s see how well you know us.</h2>
+            </div>
+
+            <div class="quiz-interaction-stage">
+              <h3 class="quiz-question-editorial font-serif" id="quiz-question-display">Where was our very first awkward conversation?</h3>
+
+              <div class="quiz-pill-options" id="quiz-options-container">
+                <!-- Dynamically populated options -->
+              </div>
+
+              <div class="quiz-feedback-banner" id="quiz-feedback-display"></div>
+
+              <button class="minimal-cta-btn" id="btn-next-quiz" style="display: none; margin-top: 20px;">
+                <span>NEXT QUESTION →</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- ==========================================
+             SCENE 12 — SECRET MESSAGE (Wax Sealed Letter)
+             ========================================== -->
+        <article class="scene" id="scene-12" data-scene="12">
+          <div class="center-content-box">
+            <p class="scene-pre-title">A Hidden Note</p>
+            <h2 class="font-serif scene-heading-lg" style="margin-bottom: 8px;">You found a secret.</h2>
+            <p class="subtext-hint">A private note sealed just for this day.</p>
+
+            <div class="wax-seal-letter-stage" id="wax-envelope-trigger">
+              <div class="envelope-outer">
+                <div class="envelope-flap" id="envelope-flap"></div>
+                <div class="wax-seal-emblem" id="wax-seal-btn" title="Tap to break seal">
+                  <div class="seal-inner-monogram">A</div>
+                </div>
+              </div>
+            </div>
+
+            <button class="minimal-cta-btn glow-pulsing" id="btn-open-wax">
+              BREAK WAX SEAL
+            </button>
+          </div>
+        </article>
+
+        <!-- ==========================================
+             SCENE 13 — OUR SONG (Vinyl Record Experience)
+             ========================================== -->
+        <article class="scene" id="scene-13" data-scene="13">
+          <div class="center-content-box" style="width: 100%;">
+            <p class="scene-pre-title">Soundtrack of Us</p>
+            <h2 class="font-serif scene-heading-lg" style="margin-bottom: 4px;">OUR SONG</h2>
+            <p class="subtext-hint" id="song-quote-display">“Every love song made sense the day I met you.”</p>
+
+            <div class="turntable-stage">
+              <div class="vinyl-record spinning-vinyl paused" id="vinyl-disc-elem">
+                <div class="vinyl-label-art">
+                  <img src="assets/images/vinyl.jpg" alt="Until I Found You">
+                </div>
+              </div>
+            </div>
+
+            <div style="margin: 14px 0 10px;">
+              <h3 class="font-serif" style="font-size: 1.4rem; color: var(--text-main);" id="song-title-display">Until I Found You</h3>
+              <p style="font-size: 0.85rem; color: var(--accent-gold); letter-spacing: 0.08em; text-transform: uppercase;" id="song-artist-display">Stephen Sanchez</p>
+            </div>
+
+            <div class="music-visualizer-bars" id="music-visualizer">
+              <div class="visualizer-bar"></div>
+              <div class="visualizer-bar"></div>
+              <div class="visualizer-bar"></div>
+              <div class="visualizer-bar"></div>
+              <div class="visualizer-bar"></div>
+              <div class="visualizer-bar"></div>
+            </div>
+
+            <button class="minimal-cta-btn" id="btn-play-song">
+              <span id="play-song-label">▶ PLAY OUR MELODY</span>
+            </button>
+
+            <button class="minimal-link-btn" id="btn-song-next" style="margin-top: 18px;">
+              CONTINUE →
+            </button>
+          </div>
+        </article>
+
+        <!-- ==========================================
+             SCENE 14 — VOICE MESSAGE (Intimate Audio)
+             ========================================== -->
+        <article class="scene" id="scene-14" data-scene="14">
+          <div class="center-content-box" style="width: 100%;">
+            <p class="scene-pre-title">A Midnight Audio Note</p>
+            <h2 class="font-serif scene-heading-md" style="margin-bottom: 24px;">There’s something I want you to hear.</h2>
+
+            <div class="voice-intimate-card" id="voice-note-card">
+              <div class="voice-waveform-strip" id="voice-waveform">
+                <!-- Waveform bars generated dynamically -->
+              </div>
+
+              <button class="minimal-cta-btn glow-hover" id="btn-play-voice" style="margin: 20px 0 10px;">
+                <span id="voice-btn-label">PLAY MY VOICE</span>
+              </button>
+
+              <p class="subtext-hint" id="voice-status-note">
+                Listen closely ❤️
+              </p>
+
+              <div id="voice-transcript-box" class="voice-transcript-text font-serif" style="display: none;">
+                “Hey Anu... I know I'm usually bad with words, but today I wanted you to hear this directly: you have changed my life in ways I never thought possible. Happy Birthday, my love.”
+              </div>
+            </div>
+
+            <button class="minimal-link-btn" id="btn-voice-next" style="margin-top: 32px;">
+              TIME FOR THE CAKE →
+            </button>
+          </div>
+        </article>
+
+        <!-- ==========================================
+             SCENE 15 — BIRTHDAY CAKE (Visual Highlight)
+             ========================================== -->
+        <article class="scene" id="scene-15" data-scene="15">
+          <div class="center-content-box" style="width: 100%;">
+            <p class="scene-pre-title">The Birthday Tradition</p>
+            <h2 class="font-serif scene-heading-lg" id="cake-headline">Make a Wish</h2>
+            <p class="subtext-hint" id="cake-instruction">Close your eyes, think of your sweetest dream, and blow out the candles.</p>
+
+            <div class="cake-visual-stage" id="cake-stage">
+              <!-- Candles Row -->
+              <div class="candles-row" id="candles-row">
+                <div class="single-candle">
+                  <div class="flame-element candle-flame" id="flame-1"></div>
+                  <div class="candle-wick"></div>
+                  <div class="candle-wax-stick"></div>
+                </div>
+                <div class="single-candle">
+                  <div class="flame-element candle-flame" id="flame-2"></div>
+                  <div class="candle-wick"></div>
+                  <div class="candle-wax-stick"></div>
+                </div>
+                <div class="single-candle">
+                  <div class="flame-element candle-flame" id="flame-3"></div>
+                  <div class="candle-wick"></div>
+                  <div class="candle-wax-stick"></div>
+                </div>
+              </div>
+
+              <!-- 3D Tiered Cake Design -->
+              <div class="cake-tier-top"></div>
+              <div class="cake-tier-base"></div>
+              <div class="cake-stand-pedestal"></div>
+            </div>
+
+            <div class="cake-actions-box">
+              <button class="minimal-cta-btn hold-blow-btn glow-pulsing" id="btn-blow-candles">
+                <div class="hold-progress-fill" id="blow-progress-bar"></div>
+                <span id="blow-btn-text">BLOW THE CANDLES ✨</span>
+              </button>
+              <p class="subtext-subtle" style="margin-top: 8px;">Tap or hold to blow</p>
+            </div>
+
+            <button class="minimal-link-btn" id="btn-cake-next" style="display: none; margin-top: 24px;">
+              MORE SURPRISES AWAIT →
+            </button>
+          </div>
+        </article>
+
+        <!-- ==========================================
+             SCENE 16 — OPEN WHEN (Editorial Grid)
+             ========================================== -->
+        <article class="scene" id="scene-16" data-scene="16">
+          <div style="text-align: center; margin-bottom: 18px;">
+            <p class="scene-pre-title">Little Keepsakes</p>
+            <h2 class="font-serif scene-heading-md">A few little things for later…</h2>
+          </div>
+
+          <div class="open-when-editorial-grid" id="open-when-container">
+            <!-- 6 Open When Envelopes generated dynamically -->
+          </div>
+
+          <button class="minimal-cta-btn" id="btn-open-when-next" style="margin-top: 20px;">
+            READ MY LETTER →
+          </button>
+        </article>
+
+        <!-- ==========================================
+             SCENE 17 — LOVE LETTER (Physical Parchment)
+             ========================================== -->
+        <article class="scene" id="scene-17" data-scene="17">
+          <div style="text-align: center; margin-bottom: 14px;">
+            <p class="scene-pre-title">From Arjun</p>
+            <h2 class="font-serif scene-heading-md">A letter I couldn’t fit into a WhatsApp message</h2>
+          </div>
+
+          <div class="physical-letter-parchment" id="love-letter-scroll">
+            <div class="letter-salutation font-serif">Dearest Ananya,</div>
+            <div class="letter-body-text">There are things that text messages are simply too small to hold. As your birthday approached, I kept trying to find the right words to sum up what this past year with you has meant to me, and every time, words felt like an understatement.</div>
+            <div class="letter-body-text">You bring a quiet magic into every space you step into. When life gets chaotic or noisy, having you in my corner feels like finding harbor in a storm. You make me want to be better, kinder, and bolder.</div>
+            <div class="letter-body-text">Watching you chase your dreams, laugh with your whole heart, and navigate the world with so much poise has been the greatest privilege. I hope today you feel even a fraction of the happiness you continuously pour into everyone around you.</div>
+            <div class="letter-body-text">Happy 24th Birthday, my love. Here's to another year of late-night drives, shared playlists, inside jokes that make zero sense to anyone else, and building a universe together.</div>
+            <div class="letter-signature-block font-serif">
+              Forever yours,<br>
+              <strong>Arjun</strong>
+            </div>
+          </div>
+
+          <button class="minimal-cta-btn" id="btn-letter-next" style="margin-top: 18px;">
+            ONE MORE SURPRISE →
+          </button>
+        </article>
+
+        <!-- ==========================================
+             SCENE 18 — FINAL GIFT (Anticipation & Reveal)
+             ========================================== -->
+        <article class="scene" id="scene-18" data-scene="18">
+          <div class="center-content-box" style="width: 100%;">
+            <p class="scene-pre-title">The Grand Finale</p>
+            <h2 class="font-serif scene-heading-lg" style="margin-bottom: 6px;">Wait…</h2>
+            <p class="subtext-hint">You thought that was everything?</p>
+
+            <div class="gift-box-stage" id="gift-box-elem">
+              <div class="gift-box-lid" id="gift-lid">
+                <div class="gift-bow-silk"></div>
+                <div class="gift-ribbon-line"></div>
+              </div>
+              <div class="gift-box-body glow-pulsing">
+                <div class="gift-ribbon-line"></div>
+              </div>
+            </div>
+
+            <div id="gift-reveal-content" style="display: none; width: 100%; max-width: 340px; margin: 0 auto 20px;">
+              <div class="gift-unwrapped-card">
+                <p class="scene-pre-title" style="color: var(--accent-gold);">VOUCHER UNLOCKED</p>
+                <h3 class="font-serif" style="font-size: 1.5rem; margin: 8px 0; color: #FFF;">Pondicherry Getaway & Endless Coffee</h3>
+                <p style="font-size: 0.92rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 14px;">
+                  Two roundtrip tickets for a coastal weekend next month + a coupon book for 365 days of morning coffee on me.
+                </p>
+                <div class="voucher-code-pill">
+                  CODE: NESIIFY-ANANYA-FOREVER
+                </div>
+              </div>
+            </div>
+
+            <button class="minimal-cta-btn glow-pulsing" id="btn-open-gift">
+              <span id="gift-btn-text">UNWRAP SURPRISE</span>
+            </button>
+
+            <button class="minimal-link-btn" id="btn-gift-next" style="display: none; margin-top: 18px;">
+              THE FINAL REVEAL →
+            </button>
+          </div>
+        </article>
+
+        <!-- ==========================================
+             SCENE 19 — FINAL REVEAL (Emotional Climax)
+             ========================================== -->
+        <article class="scene" id="scene-19" data-scene="19">
+          <img src="assets/images/final.jpg" alt="Ananya" class="final-reveal-img ken-burns">
+          <div class="final-reveal-scrim"></div>
+
+          <div class="final-reveal-content">
+            <p class="final-wish-quote font-serif">
+              “If I could make one wish for you…<br>
+              I’d wish that this year gives you everything you deserve.”
+            </p>
+            <h1 class="final-birthday-name font-serif text-gradient">Happy Birthday, Ananya. ❤️</h1>
+            <p class="subtext-hint" style="color: var(--accent-gold); font-size: 0.95rem;">May your year be as extraordinary as you are.</p>
+
+            <button class="minimal-link-btn" id="btn-final-next" style="margin-top: 24px;">
+              SEE OUR HORIZON →
+            </button>
+          </div>
+        </article>
+
+        <!-- ==========================================
+             SCENE 20 — ENDING (Quiet & Memorable)
+             ========================================== -->
+        <article class="scene" id="scene-20" data-scene="20">
+          <div class="center-content-box" style="width: 100%;">
+            <h1 class="ending-cinema-title font-serif">THE END</h1>
+            <p class="ending-cinema-subtitle font-serif">…or maybe just the beginning.</p>
+
+            <div class="reply-whisper-card">
+              <label for="reply-message-text" class="reply-label">
+                Leave a secret note for Arjun:
+              </label>
+              <textarea id="reply-message-text" class="reply-textarea" placeholder="Say thank you, tell him your favorite memory, or send love back..."></textarea>
+              <button class="minimal-cta-btn" id="btn-send-reply" style="width: 100%; padding: 12px 20px;">
+                SEND VIA WHATSAPP →
+              </button>
+            </div>
+
+            <button class="minimal-link-btn" id="btn-relive-universe" style="margin-top: 18px;">
+              ↻ RELIVE YOUR BIRTHDAY UNIVERSE
+            </button>
+
+            <div class="subtle-ending-credits">
+              Made with ❤️ by <strong>Nesiify</strong>
+            </div>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- Global Modal for Keepsake Letters & Wax Reveal -->
+      <div class="modal-overlay" id="envelope-modal" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-card">
+          <p class="scene-pre-title" id="modal-tag-label">Keepsake</p>
+          <h3 class="font-serif" style="font-size: 1.5rem; color: var(--text-main);" id="modal-letter-title">Open when...</h3>
+          <p id="modal-letter-body" class="font-serif modal-quote-body"></p>
+          <button class="minimal-cta-btn" id="btn-close-modal" style="margin-top: 16px;">
+            CLOSE KEEPSAKE
+          </button>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Discreet Scene Navigation Drawer (Bottom pill for testing / presentation) -->
+  <aside class="scene-drawer" id="scene-quick-jumper" aria-label="Scene Navigator">
+    <button id="drawer-prev-scene" class="drawer-arrow" title="Previous Scene">‹</button>
+    <select id="scene-select-picker" class="scene-select-dropdown" aria-label="Jump to Scene"></select>
+    <button id="drawer-next-scene" class="drawer-arrow" title="Next Scene">›</button>
+  </aside>
+
+  <!-- Vendor Scripts (Local with offline safety) -->
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/canvas-confetti.min.js"></script>
+
+  <!-- Application Modules -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

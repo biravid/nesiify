@@ -1,0 +1,493 @@
+/* ==========================================================================
+   THEME: Emerald Enchantment (emerald.css)
+   Mood: Enchanted, sophisticated, rich, nature-inspired.
+   Palette:
+     Background:    #071F1A
+     Deep Surface:  #123D32
+     Primary:       #2F8F70
+     Secondary:     #B6E5C8
+     Light Surface: #DDF4E5
+     Accent Gold:   #E8C878
+     Text:          #F4FFF8
+   ========================================================================== */
+
+:root, [data-theme="emerald"] {
+  --theme-name: "Emerald Enchantment";
+  --bg-color: #071F1A;
+  --deep-surface: #123D32;
+  --primary: #2F8F70;
+  --primary-rgb: 47, 143, 112;
+  --secondary: #B6E5C8;
+  --secondary-rgb: 182, 229, 200;
+  --light-surface: #DDF4E5;
+  --light-surface-rgb: 221, 244, 229;
+  --accent: #E8C878;
+  --accent-rgb: 232, 200, 120;
+  --text: #F4FFF8;
+
+  /* Theme-specific glows & elevations */
+  --theme-glow-primary: 0 0 25px rgba(47, 143, 112, 0.55), 0 0 50px rgba(47, 143, 112, 0.25);
+  --theme-glow-accent: 0 0 20px rgba(232, 200, 120, 0.6), 0 0 40px rgba(232, 200, 120, 0.3);
+  --theme-glass-bg: rgba(18, 61, 50, 0.62);
+  --theme-glass-border: rgba(182, 229, 200, 0.25);
+  --theme-glass-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.18);
+}
+
+/* Global Background */
+body {
+  background-color: #071F1A;
+  background: radial-gradient(circle at 50% 25%, #123D32 0%, #0C2E25 50%, #071F1A 100%);
+  color: #F4FFF8;
+}
+
+/* Header & Brand Badge */
+.brand-badge {
+  color: #B6E5C8;
+}
+.brand-sparkle {
+  color: #E8C878;
+}
+
+/* Progress Tracker */
+.progress-tracker {
+  background: rgba(18, 61, 50, 0.5);
+  border-color: rgba(182, 229, 200, 0.2);
+}
+.progress-step {
+  background: rgba(182, 229, 200, 0.22);
+}
+.progress-step.active {
+  background: linear-gradient(90deg, #E8C878, #2F8F70);
+  box-shadow: 0 0 12px rgba(232, 200, 120, 0.7);
+}
+.progress-step.completed {
+  background: #B6E5C8;
+  box-shadow: 0 0 8px rgba(182, 229, 200, 0.5);
+}
+
+/* Sound Button & Theme Switcher Button */
+.sound-btn, .theme-toggle-btn {
+  background: rgba(18, 61, 50, 0.65);
+  border-color: rgba(182, 229, 200, 0.35);
+  color: #B6E5C8;
+}
+.sound-btn:hover, .theme-toggle-btn:hover {
+  border-color: #E8C878;
+  color: #E8C878;
+  box-shadow: 0 0 20px rgba(232, 200, 120, 0.45);
+}
+.sound-btn.playing {
+  border-color: #E8C878;
+  color: #E8C878;
+  box-shadow: 0 0 15px rgba(232, 200, 120, 0.5);
+}
+
+/* Theme Dropdown Menu */
+.theme-menu {
+  background: rgba(8, 38, 30, 0.95);
+  border-color: rgba(182, 229, 200, 0.3);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.65), 0 0 25px rgba(47, 143, 112, 0.35);
+}
+.theme-menu-item {
+  color: #DDF4E5;
+}
+.theme-menu-item:hover, .theme-menu-item.active {
+  background: rgba(47, 143, 112, 0.35);
+  color: #FFFFFF;
+}
+.theme-menu-item.active {
+  border-left: 3px solid #E8C878;
+}
+
+/* Welcome Screen Theme Preview Cards */
+.theme-card {
+  background: rgba(18, 61, 50, 0.6);
+  border-color: rgba(182, 229, 200, 0.25);
+  color: #DDF4E5;
+}
+.theme-card:hover {
+  border-color: #E8C878;
+  box-shadow: 0 6px 20px rgba(47, 143, 112, 0.4);
+}
+.theme-card.active {
+  border-color: #E8C878;
+  background: rgba(47, 143, 112, 0.3);
+  color: #FFFFFF;
+  box-shadow: 0 0 20px rgba(232, 200, 120, 0.45), inset 0 0 12px rgba(47, 143, 112, 0.3);
+}
+
+/* Typography & Headings */
+.gradient-heading {
+  background: linear-gradient(135deg, #FFFFFF 15%, #DDF4E5 50%, #E8C878 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 25px rgba(47, 143, 112, 0.55));
+}
+.gold-heading {
+  background: linear-gradient(135deg, #FFFCEE 0%, #E8C878 50%, #B89745 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 20px rgba(232, 200, 120, 0.5));
+}
+.mystery-text {
+  color: #B6E5C8;
+  text-shadow: 0 0 15px rgba(182, 229, 200, 0.4);
+}
+.envelope-pretitle {
+  color: #B6E5C8;
+  text-shadow: 0 0 15px rgba(182, 229, 200, 0.4);
+}
+.reveal-birthday-subtitle {
+  color: #DDF4E5;
+  text-shadow: 0 0 15px rgba(182, 229, 200, 0.4);
+}
+.reveal-birthday-title {
+  background: linear-gradient(135deg, #FFFFFF 0%, #E8C878 50%, #B6E5C8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 25px rgba(232, 200, 120, 0.7));
+}
+.anticipation-line {
+  color: #DDF4E5;
+}
+.anticipation-line .star-accent {
+  color: #E8C878;
+  filter: drop-shadow(0 0 8px rgba(232, 200, 120, 0.7));
+}
+.anticipation-climax {
+  background: linear-gradient(135deg, #FFFFFF 10%, #E8C878 50%, #B6E5C8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 30px rgba(47, 143, 112, 0.7));
+}
+
+/* Glassmorphism Cards */
+.glass-card {
+  background: rgba(18, 61, 50, 0.62);
+  border: 1px solid rgba(182, 229, 200, 0.25);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.18);
+}
+
+/* Buttons */
+.magic-btn {
+  background: linear-gradient(135deg, #2F8F70 0%, #1F6B52 100%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #FFFFFF;
+  box-shadow: 0 10px 30px rgba(47, 143, 112, 0.45), 0 0 20px rgba(182, 229, 200, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+}
+.magic-btn:hover {
+  border-color: #E8C878;
+  box-shadow: 0 15px 40px rgba(47, 143, 112, 0.6), 0 0 35px rgba(232, 200, 120, 0.4);
+}
+.btn-primary-glow {
+  background: linear-gradient(135deg, #3CA784 0%, #2F8F70 50%, #1B5C47 100%);
+}
+.btn-secondary-glow {
+  background: linear-gradient(135deg, rgba(47, 143, 112, 0.6) 0%, rgba(18, 61, 50, 0.8) 100%);
+  border-color: #B6E5C8;
+}
+.btn-gold-glow {
+  background: linear-gradient(135deg, #E8C878 0%, #C9A74E 50%, #876A1C 100%);
+  color: #071F1A;
+  border-color: #FFF2C0;
+  box-shadow: 0 10px 30px rgba(201, 167, 78, 0.4), 0 0 25px rgba(232, 200, 120, 0.5);
+}
+.btn-gold-glow:hover {
+  border-color: #FFFFFF;
+  box-shadow: 0 15px 40px rgba(201, 167, 78, 0.6), 0 0 40px rgba(232, 200, 120, 0.7);
+}
+.btn-candle-glow {
+  background: linear-gradient(135deg, #52B69A 0%, #2F8F70 50%, #123D32 100%);
+}
+
+/* SCREEN 1: 3D Gift Box */
+.gift-aura {
+  background: radial-gradient(ellipse at center, rgba(232, 200, 120, 0.45) 0%, rgba(47, 143, 112, 0.35) 45%, transparent 75%);
+}
+.gift-beam {
+  background: linear-gradient(0deg, rgba(232, 200, 120, 0.8) 0%, rgba(182, 229, 200, 0.4) 60%, transparent 100%);
+}
+.box-body {
+  background: linear-gradient(145deg, #1b5c47 0%, #123d32 60%, #0b251f 100%);
+  border: 1px solid rgba(182, 229, 200, 0.35);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), inset 0 1px 2px rgba(255, 255, 255, 0.3), 0 0 30px rgba(47, 143, 112, 0.35);
+}
+.ribbon-body-v, .ribbon-body-h, .ribbon-lid-v {
+  background: linear-gradient(90deg, #E8C878 0%, #C9A74E 50%, #876A1C 100%);
+  box-shadow: 0 0 10px rgba(232, 200, 120, 0.5), inset 0 0 4px rgba(255, 255, 255, 0.6);
+}
+.ribbon-body-h {
+  background: linear-gradient(180deg, #E8C878 0%, #C9A74E 50%, #876A1C 100%);
+}
+.box-lid {
+  background: linear-gradient(145deg, #287a60 0%, #174e40 70%, #0e3128 100%);
+  border: 1px solid rgba(232, 200, 120, 0.4);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.4);
+}
+.bow-knot {
+  background: radial-gradient(circle, #FFFCEE 0%, #E8C878 50%, #876A1C 100%);
+  box-shadow: 0 0 12px rgba(232, 200, 120, 0.8);
+}
+.bow-loop-left, .bow-loop-right {
+  border-color: #E8C878;
+  background: linear-gradient(135deg, rgba(232, 200, 120, 0.8) 0%, rgba(201, 167, 78, 0.6) 100%);
+}
+
+/* SCREEN 2: Butterflies */
+.butterfly {
+  filter: drop-shadow(0 0 12px rgba(182, 229, 200, 0.8));
+}
+.butterfly-wing {
+  background: radial-gradient(ellipse at 70% 30%, #FFFFFF 0%, #B6E5C8 40%, #2F8F70 90%);
+  border: 1px solid rgba(232, 200, 120, 0.4);
+}
+
+/* SCREEN 3: 3D Cake & Candles */
+.cake-plate {
+  background: linear-gradient(90deg, #E8C878 0%, #FFFFFF 30%, #C9A74E 70%, #876A1C 100%);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6), 0 0 25px rgba(232, 200, 120, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+.tier-bottom {
+  background: linear-gradient(180deg, #123D32 0%, #0d2e26 60%, #081d18 100%);
+  border: 1px solid rgba(182, 229, 200, 0.25);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5), inset 0 2px 4px rgba(255, 255, 255, 0.2);
+}
+.gold-filigree {
+  background: repeating-linear-gradient(90deg, #E8C878 0, #E8C878 8px, transparent 8px, transparent 16px);
+}
+.frosting-drips-bottom {
+  background: radial-gradient(ellipse at 50% 0%, #B6E5C8 70%, #2F8F70 100%);
+}
+.tier-middle {
+  background: linear-gradient(180deg, #1B5C47 0%, #123D32 100%);
+  border: 1px solid rgba(182, 229, 200, 0.3);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4), inset 0 2px 3px rgba(255, 255, 255, 0.2);
+}
+.frosting-drips-middle {
+  background: linear-gradient(180deg, #DDF4E5 0%, #B6E5C8 100%);
+}
+.pearl-piping {
+  background: radial-gradient(circle, #E8C878 40%, transparent 45%);
+}
+.tier-top {
+  background: linear-gradient(180deg, #2F8F70 0%, #1B5C47 100%);
+  border: 1px solid rgba(232, 200, 120, 0.3);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+.frosting-drips-top {
+  background: #DDF4E5;
+}
+.candle-stick {
+  background: repeating-linear-gradient(45deg, #FFFFFF, #FFFFFF 4px, #B6E5C8 4px, #B6E5C8 8px);
+}
+.candle:nth-child(2) .candle-stick,
+.candle:nth-child(4) .candle-stick {
+  background: repeating-linear-gradient(45deg, #E8C878, #E8C878 4px, #2F8F70 4px, #2F8F70 8px);
+}
+.candle-flame {
+  background: radial-gradient(ellipse at 50% 65%, #FFFFFF 0%, #FFF3B0 30%, #E8C878 60%, #E67E22 90%);
+  filter: drop-shadow(0 0 10px #E8C878) drop-shadow(0 0 20px #2F8F70);
+}
+
+/* Ambient Balloons */
+.balloon-purple {
+  background: radial-gradient(circle at 35% 30%, #B6E5C8, #2F8F70 70%, #123D32 100%);
+}
+.balloon-gold {
+  background: radial-gradient(circle at 35% 30%, #FFFCEE, #E8C878 60%, #876A1C 100%);
+}
+.balloon-lavender {
+  background: radial-gradient(circle at 35% 30%, #FFFFFF, #DDF4E5 65%, #3CA784 100%);
+}
+
+/* SCREEN 4: Envelope & Letter */
+.envelope-back {
+  background: linear-gradient(145deg, #123D32 0%, #071F1A 100%);
+  border: 1px solid rgba(182, 229, 200, 0.3);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+}
+.envelope-flap {
+  background: linear-gradient(180deg, #1A5647 0%, #0E342A 100%);
+  border-top: 1px solid rgba(232, 200, 120, 0.4);
+}
+.wax-seal {
+  background: radial-gradient(circle, #FFFCEE 0%, #E8C878 45%, #876A1C 100%);
+  border: 2px solid #FFF2C0;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4), 0 0 20px rgba(232, 200, 120, 0.6);
+  color: #071F1A;
+}
+.envelope-pocket {
+  background: linear-gradient(145deg, #123D32 0%, #0E3128 40%, #061C17 100%);
+  border-bottom: 1px solid rgba(182, 229, 200, 0.25);
+}
+.expanded-letter-card {
+  background: rgba(18, 61, 50, 0.9);
+  border: 1px solid rgba(232, 200, 120, 0.45);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), 0 0 35px rgba(47, 143, 112, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.15);
+}
+.letter-header-decor {
+  border-bottom-color: rgba(182, 229, 200, 0.2);
+}
+.letter-crest {
+  color: #E8C878;
+}
+.btn-skip-typing {
+  border-color: rgba(182, 229, 200, 0.3);
+  color: #B6E5C8;
+}
+.btn-skip-typing:hover {
+  border-color: #E8C878;
+  color: #E8C878;
+}
+.letter-body {
+  color: #F4FFF8;
+}
+.letter-signature {
+  background: linear-gradient(135deg, #FFFFFF, #E8C878);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 10px rgba(232, 200, 120, 0.6));
+}
+.typewriter-cursor {
+  color: #E8C878;
+}
+
+/* SCREEN 5: Grand Finale */
+.finale-crown {
+  color: #E8C878;
+  filter: drop-shadow(0 0 15px rgba(232, 200, 120, 0.8));
+}
+.finale-title {
+  background: linear-gradient(135deg, #FFFFFF 0%, #E8C878 45%, #B6E5C8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 35px rgba(232, 200, 120, 0.8));
+}
+.finale-subtitle {
+  color: #DDF4E5;
+  text-shadow: 0 0 15px rgba(182, 229, 200, 0.4);
+}
+.finale-climax {
+  background: rgba(47, 143, 112, 0.35);
+  border: 1px solid rgba(182, 229, 200, 0.3);
+  box-shadow: 0 0 25px rgba(47, 143, 112, 0.4);
+  color: #FFFFFF;
+}
+
+/* Toast */
+.toast-notice {
+  background: rgba(18, 61, 50, 0.94);
+  border-color: #E8C878;
+  color: #F4FFF8;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 25px rgba(232, 200, 120, 0.4);
+}
+
+/* INTERACTIVE FEATURES */
+/* Feature 1: Mystery Gifts */
+.mystery-reveal-card {
+  background: rgba(18, 61, 50, 0.85);
+  border-color: #E8C878;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.55), 0 0 25px rgba(232, 200, 120, 0.35);
+}
+.mystery-reveal-text {
+  color: #FFFCEE;
+  text-shadow: 0 0 12px rgba(232, 200, 120, 0.4);
+}
+
+/* Feature 2: Constellation */
+.constellation-stage {
+  background: rgba(7, 31, 26, 0.75);
+  border-color: rgba(182, 229, 200, 0.3);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.15);
+}
+.btn-constellation-auto {
+  border-color: rgba(182, 229, 200, 0.4);
+  color: #B6E5C8;
+}
+.btn-constellation-auto:hover {
+  border-color: #E8C878;
+  color: #E8C878;
+}
+.constellation-reveal-box {
+  background: rgba(18, 61, 50, 0.88);
+  border-color: #E8C878;
+  box-shadow: 0 0 25px rgba(232, 200, 120, 0.4);
+}
+.constellation-reveal-title {
+  color: #E8C878;
+}
+
+/* Feature 3: Wish Balloons */
+.balloon-counter-badge {
+  background: rgba(47, 143, 112, 0.35);
+  border-color: rgba(182, 229, 200, 0.3);
+  color: #E8C878;
+  box-shadow: 0 0 15px rgba(47, 143, 112, 0.3);
+}
+.balloon-wish-card {
+  background: rgba(18, 61, 50, 0.88);
+  border-color: #B6E5C8;
+  color: #FFFCEE;
+}
+.balloons-complete-box {
+  background: rgba(18, 61, 50, 0.88);
+  border-color: #E8C878;
+  color: #E8C878;
+  box-shadow: 0 0 25px rgba(232, 200, 120, 0.4);
+}
+
+/* Feature 4: Scratch Card */
+.scratch-stage {
+  border-color: rgba(232, 200, 120, 0.4);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65), 0 0 30px rgba(47, 143, 112, 0.25);
+}
+.scratch-underlayer {
+  background: linear-gradient(145deg, #123D32 0%, #071F1A 100%);
+}
+.scratch-underlayer-icon {
+  color: #E8C878;
+}
+.scratch-blessing-text {
+  color: #FFFCEE;
+  text-shadow: 0 0 10px rgba(232, 200, 120, 0.4);
+}
+.btn-scratch-fallback {
+  border-color: rgba(182, 229, 200, 0.4);
+  color: #B6E5C8;
+}
+.btn-scratch-fallback:hover {
+  border-color: #E8C878;
+  color: #E8C878;
+}
+.scratch-complete-badge {
+  background: rgba(18, 61, 50, 0.88);
+  border-color: #E8C878;
+  color: #E8C878;
+  box-shadow: 0 0 20px rgba(232, 200, 120, 0.4);
+}
+
+/* Feature 5: Fortune Orb */
+.fortune-crystal-orb {
+  background: radial-gradient(circle at 35% 30%, #FFFFFF 0%, #B6E5C8 25%, #2F8F70 60%, #071F1A 95%);
+  box-shadow: 0 0 45px rgba(47, 143, 112, 0.75), 0 0 80px rgba(47, 143, 112, 0.35), inset -12px -12px 25px rgba(0, 0, 0, 0.65), inset 12px 12px 25px rgba(255, 255, 255, 0.5);
+}
+.fortune-crystal-orb:hover {
+  box-shadow: 0 0 60px rgba(182, 229, 200, 0.9), 0 0 100px rgba(47, 143, 112, 0.5);
+}
+.fortune-crystal-orb.channeling {
+  box-shadow: 0 0 70px rgba(232, 200, 120, 0.9), 0 0 120px rgba(47, 143, 112, 0.7);
+}
+.orb-ring {
+  border-color: rgba(232, 200, 120, 0.55);
+  box-shadow: 0 0 15px rgba(232, 200, 120, 0.4);
+}
+.fortune-display-card {
+  background: rgba(18, 61, 50, 0.88);
+  border-color: #E8C878;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65), 0 0 30px rgba(232, 200, 120, 0.35);
+}
+.fortune-blessing-text {
+  color: #FFFCEE;
+  text-shadow: 0 0 12px rgba(232, 200, 120, 0.4);
+}

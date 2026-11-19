@@ -1,0 +1,252 @@
+/* ==========================================================================
+   Nesiify Birthday Universe — Keyframe Animations & Micro-Interactions
+   ========================================================================== */
+
+/* Film Flash / Shutter Transition for Scene 06 */
+.shutter-flash {
+  position: absolute;
+  inset: 0;
+  background: #FFFFFF;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 99;
+}
+
+@keyframes cameraFlash {
+  0% { opacity: 0; }
+  15% { opacity: 0.95; }
+  35% { opacity: 0.4; }
+  50% { opacity: 0.85; }
+  100% { opacity: 0; }
+}
+
+.flash-active {
+  animation: cameraFlash 0.65s cubic-bezier(0.1, 0.9, 0.2, 1) forwards;
+}
+
+/* Floating Balloon Motion */
+@keyframes floatUpBalloon {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(0.9);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.95;
+  }
+  50% {
+    transform: translateY(-50vh) rotate(8deg) scale(1);
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-110vh) rotate(-12deg) scale(1.05);
+    opacity: 0;
+  }
+}
+
+/* Realistic Candle Flame Flicker */
+@keyframes flameFlicker {
+  0%, 100% {
+    transform: scale(1) rotate(-1deg);
+    opacity: 0.95;
+    filter: drop-shadow(0 0 10px rgba(254, 215, 170, 0.9));
+  }
+  25% {
+    transform: scale(1.08, 1.15) rotate(2deg);
+    opacity: 1;
+    filter: drop-shadow(0 0 16px rgba(251, 146, 60, 0.95));
+  }
+  50% {
+    transform: scale(0.92, 0.95) rotate(-2deg);
+    opacity: 0.85;
+    filter: drop-shadow(0 0 8px rgba(254, 215, 170, 0.8));
+  }
+  75% {
+    transform: scale(1.04, 1.08) rotate(1deg);
+    opacity: 0.98;
+    filter: drop-shadow(0 0 14px rgba(249, 115, 22, 0.9));
+  }
+}
+
+.candle-flame {
+  animation: flameFlicker 0.6s infinite ease-in-out alternate;
+  transform-origin: bottom center;
+}
+
+/* Candle Smoke on Blowout */
+@keyframes candleSmoke {
+  0% {
+    transform: translateY(0) scale(0.5);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateY(-24px) scale(1.4) rotate(15deg);
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(-50px) scale(2.2) rotate(-20deg);
+    opacity: 0;
+  }
+}
+
+.smoke-puff {
+  animation: candleSmoke 1.2s ease-out forwards;
+}
+
+/* Button & Card Glow Pulse */
+@keyframes gentleGlowPulse {
+  0%, 100% {
+    box-shadow: 0 0 18px var(--accent-gold-glow);
+    border-color: var(--border-glow);
+  }
+  50% {
+    box-shadow: 0 0 32px var(--accent-rose-glow);
+    border-color: var(--accent-gold);
+  }
+}
+
+.glow-pulsing {
+  animation: gentleGlowPulse 2.8s infinite ease-in-out;
+}
+
+.glow-hover {
+  transition: all 0.3s ease;
+}
+
+.glow-hover:hover {
+  box-shadow: 0 0 28px var(--accent-gold-glow);
+  border-color: var(--accent-gold);
+}
+
+/* Rotating Vinyl Record */
+@keyframes spinVinyl {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spinning-vinyl {
+  animation: spinVinyl 6s linear infinite;
+}
+
+.spinning-vinyl.paused {
+  animation-play-state: paused;
+}
+
+/* Music Visualizer Bars */
+@keyframes barBounce {
+  0%, 100% {
+    height: 6px;
+  }
+  50% {
+    height: 28px;
+  }
+}
+
+/* Gift Box inviting wiggle */
+@keyframes giftWiggle {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+  }
+  15% {
+    transform: scale(1.04) rotate(-3deg);
+  }
+  30% {
+    transform: scale(1.04) rotate(3deg);
+  }
+  45% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.gift-wiggle {
+  animation: giftWiggle 3s infinite ease-in-out;
+}
+
+/* Gift Lid Pop */
+@keyframes giftLidFly {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-90px) rotate(-18deg) scale(1.1);
+    opacity: 0;
+  }
+}
+
+.lid-pop {
+  animation: giftLidFly 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* Letter Unfolding Motion */
+@keyframes unfoldLetter {
+  0% {
+    transform: scaleY(0.1) translateY(40px);
+    opacity: 0;
+  }
+  100% {
+    transform: scaleY(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+.unfold-active {
+  animation: unfoldLetter 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  transform-origin: top center;
+}
+
+/* Subtle Film Grain Overlay */
+.film-grain {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 0);
+  background-size: 4px 4px;
+  opacity: 0.18;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Ken Burns Parallax on Hero and Final Reveal */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1.02) translate(0, 0);
+  }
+  50% {
+    transform: scale(1.08) translate(-1%, -1.5%);
+  }
+  100% {
+    transform: scale(1.02) translate(0, 0);
+  }
+}
+
+.ken-burns {
+  animation: kenBurnsSlow 18s ease-in-out infinite alternate;
+}
+
+/* Shake effect for wrong password */
+@keyframes shakeWrong {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+
+.shake-error {
+  animation: shakeWrong 0.45s ease-in-out;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .ken-burns {
+    animation: none !important;
+  }
+}

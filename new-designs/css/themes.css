@@ -1,0 +1,91 @@
+/* ==========================================================================
+   Nesiify Birthday Universe — Themes System
+   ========================================================================== */
+
+:root,
+[data-theme="midnight-rose"] {
+  --bg-deep: #09090F;
+  --bg-surface: #120D15;
+  --bg-elevated: rgba(26, 17, 28, 0.7);
+  --bg-card: rgba(22, 13, 22, 0.65);
+  --bg-glass: rgba(255, 255, 255, 0.04);
+  --bg-glass-strong: rgba(255, 255, 255, 0.08);
+
+  --accent-gold: #E8C98A;
+  --accent-gold-glow: rgba(232, 201, 138, 0.35);
+  --accent-rose: #F3A6B8;
+  --accent-rose-glow: rgba(243, 166, 184, 0.35);
+  --accent-wine: #4A1525;
+  --accent-gradient: linear-gradient(135deg, #E8C98A 0%, #F3A6B8 100%);
+  --accent-pill-glow: 0 0 24px rgba(243, 166, 184, 0.28);
+
+  --text-main: #F8F5EF;
+  --text-muted: #AAA6A0;
+  --text-subtle: #6D6864;
+
+  --border-subtle: rgba(232, 201, 138, 0.16);
+  --border-hairline: rgba(232, 201, 138, 0.18);
+  --border-glow: rgba(243, 166, 184, 0.3);
+  --border-highlight: rgba(255, 255, 255, 0.18);
+
+  --ambient-spotlight: radial-gradient(circle at 50% 20%, rgba(74, 21, 37, 0.45) 0%, rgba(9, 9, 15, 0) 70%);
+  --theme-name: "Midnight Rose";
+}
+
+[data-theme="cosmic-birthday"] {
+  --bg-deep: #070714;
+  --bg-surface: #0E0D24;
+  --bg-elevated: rgba(18, 16, 46, 0.7);
+  --bg-card: rgba(14, 13, 36, 0.65);
+  --bg-glass: rgba(255, 255, 255, 0.05);
+  --bg-glass-strong: rgba(255, 255, 255, 0.1);
+
+  --accent-gold: #38BDF8; /* Electric Cyan Starlight */
+  --accent-gold-glow: rgba(56, 189, 248, 0.4);
+  --accent-rose: #C084FC; /* Cosmic Violet */
+  --accent-rose-glow: rgba(192, 132, 252, 0.4);
+  --accent-wine: #311154;
+  --accent-gradient: linear-gradient(135deg, #38BDF8 0%, #C084FC 100%);
+  --accent-pill-glow: 0 0 24px rgba(192, 132, 252, 0.35);
+
+  --text-main: #F0F9FF;
+  --text-muted: #94A3B8;
+  --text-subtle: #475569;
+
+  --border-subtle: rgba(56, 189, 248, 0.18);
+  --border-hairline: rgba(56, 189, 248, 0.22);
+  --border-glow: rgba(192, 132, 252, 0.35);
+  --border-highlight: rgba(255, 255, 255, 0.2);
+
+  --ambient-spotlight: radial-gradient(circle at 50% 25%, rgba(49, 17, 84, 0.5) 0%, rgba(7, 7, 20, 0) 75%);
+  --theme-name: "Cosmic Birthday";
+}
+
+[data-theme="golden-memories"] {
+  --bg-deep: #0A0908;
+  --bg-surface: #16130E;
+  --bg-elevated: rgba(28, 24, 18, 0.7);
+  --bg-card: rgba(23, 19, 14, 0.68);
+  --bg-glass: rgba(255, 255, 255, 0.04);
+  --bg-glass-strong: rgba(255, 255, 255, 0.08);
+
+  --accent-gold: #E8C98A; /* Warm Champagne */
+  --accent-gold-glow: rgba(232, 201, 138, 0.4);
+  --accent-rose: #D4AF37; /* Royal Gold */
+  --accent-rose-glow: rgba(212, 175, 55, 0.4);
+  --accent-wine: #382510;
+  --accent-gradient: linear-gradient(135deg, #FFF3D6 0%, #D4AF37 100%);
+  --accent-pill-glow: 0 0 24px rgba(212, 175, 55, 0.3);
+
+  --text-main: #FFFDF7;
+  --text-muted: #BDB4A5;
+  --text-subtle: #73695D;
+
+  --border-subtle: rgba(232, 201, 138, 0.22);
+  --border-hairline: rgba(232, 201, 138, 0.22);
+  --border-glow: rgba(212, 175, 55, 0.35);
+  --border-highlight: rgba(255, 255, 255, 0.22);
+
+  --ambient-spotlight: radial-gradient(circle at 50% 20%, rgba(56, 37, 16, 0.45) 0%, rgba(10, 9, 8, 0) 70%);
+  --theme-name: "Golden Memories";
+}

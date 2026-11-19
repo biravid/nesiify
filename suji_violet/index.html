@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>A Little Birthday Magic ✨</title>
+
+  <!-- Primary Meta Tags -->
+  <meta name="title" content="A Little Birthday Magic ✨">
+  <meta name="description" content="An interactive, magical birthday celebration experience made just for you.">
+  <meta name="theme-color" content="#10051F">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+
+  <!-- Active Theme: Controlled automatically via config.js (theme: "violet" | "sapphire" | "rose" | "emerald") -->
+  <link rel="stylesheet" id="theme-stylesheet" href="css/themes/rose.css">
+
+  <!-- Favicon SVG -->
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎂</text></svg>">
+</head>
+
+<body>
+
+  <!-- Fullscreen Interactive Particle Canvas -->
+  <canvas id="magic-canvas"></canvas>
+
+  <main class="app-container">
+
+    <!-- Top Header: Progress & Sound Control -->
+    <header class="top-header">
+      <div class="brand-badge">
+        <span class="brand-sparkle">✦</span>
+        <span>Birthday Magic</span>
+      </div>
+
+      <!-- 5-Step Progress Tracker -->
+      <nav class="progress-tracker" aria-label="Surprise progress">
+        <div class="progress-step active" data-step="1" title="The Surprise"></div>
+        <div class="progress-step" data-step="2" title="The Magic"></div>
+        <div class="progress-step" data-step="3" title="The Cake"></div>
+        <div class="progress-step" data-step="4" title="The Letter"></div>
+        <div class="progress-step" data-step="5" title="The Finale"></div>
+      </nav>
+
+      <!-- Audio Mute/Unmute Toggle -->
+      <button id="btn-toggle-sound" class="sound-btn" aria-label="Toggle Sound (Default: Off)"
+        title="Sound: Off (Click to enable audio)">
+        <!-- Muted Icon -->
+        <svg class="sound-muted" viewBox="0 0 24 24">
+          <path
+            d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z" />
+        </svg>
+        <!-- Playing Waves Icon -->
+        <svg class="sound-waves" viewBox="0 0 24 24">
+          <path
+            d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" />
+        </svg>
+      </button>
+    </header>
+
+    <!-- Interactive Screens Viewport -->
+    <div class="screens-viewport">
+
+      <!-- ===================================================================
+           SCREEN 1: THE SECRET DOOR & CHOOSE YOUR MYSTERY GIFT
+           =================================================================== -->
+      <section id="screen-1" class="screen active" aria-label="Screen 1 - The Secret Door">
+
+        <!-- Act 1A: The Secret Door -->
+        <div id="screen-1-door" class="sub-scene">
+          <p class="mystery-text">Something special is waiting for you...</p>
+          <h1 class="gradient-heading">A Little Birthday Magic</h1>
+
+          <!-- 3D Gift Box Stage -->
+          <div class="gift-stage" id="gift-stage">
+            <div class="gift-aura"></div>
+            <div class="gift-beam" id="gift-beam"></div>
+
+            <div class="gift-box" id="interactive-gift-box" role="button" tabindex="0"
+              aria-label="Click to open surprise gift box">
+              <!-- Box Lid -->
+              <div class="box-lid">
+                <div class="ribbon-lid-v"></div>
+                <div class="box-bow">
+                  <div class="bow-knot"></div>
+                  <div class="bow-loop-left"></div>
+                  <div class="bow-loop-right"></div>
+                </div>
+              </div>
+
+              <!-- Box Body -->
+              <div class="box-body">
+                <div class="ribbon-body-v"></div>
+                <div class="ribbon-body-h"></div>
+              </div>
+            </div>
+          </div>
+
+          <button id="btn-open-gift" class="magic-btn btn-primary-glow" aria-label="Open Your Surprise">
+            <span>Open Your Surprise ✨</span>
+          </button>
+        </div>
+
+        <!-- Act 1B: Choose Your Mystery Gift -->
+        <div id="screen-1-mystery" class="sub-scene hidden">
+          <p class="mystery-text">A special gift just for you...</p>
+          <h2 class="gradient-heading">Choose Your Mystery Gift 🎁</h2>
+          <p class="reveal-birthday-subtitle" style="margin-bottom: 0.5rem;">Three magical gifts await you. Choose the
+            one your heart is drawn to...</p>
+
+          <div class="mystery-gifts-grid" role="group" aria-label="Choose one of three mystery gifts">
+            <!-- Box 1: Royal Amethyst -->
+            <div class="mystery-box-card box-amethyst" tabindex="0" role="button"
+              aria-label="Royal Amethyst Mystery Gift">
+              <div class="mystery-gift-box">
+                <div class="m-box-lid">
+                  <div class="m-ribbon-v"></div>
+                </div>
+                <div class="m-box-body">
+                  <div class="m-ribbon-v"></div>
+                  <div class="m-ribbon-h"></div>
+                </div>
+              </div>
+              <span class="mystery-box-label">Royal Amethyst</span>
+            </div>
+
+            <!-- Box 2: Starlight Gold -->
+            <div class="mystery-box-card box-starlight" tabindex="0" role="button"
+              aria-label="Starlight Gold Mystery Gift">
+              <div class="mystery-gift-box">
+                <div class="m-box-lid">
+                  <div class="m-ribbon-v"></div>
+                </div>
+                <div class="m-box-body">
+                  <div class="m-ribbon-v"></div>
+                  <div class="m-ribbon-h"></div>
+                </div>
+              </div>
+              <span class="mystery-box-label">Starlight Gold</span>
+            </div>
+
+            <!-- Box 3: Celestial Twilight -->
+            <div class="mystery-box-card box-celestial" tabindex="0" role="button"
+              aria-label="Celestial Twilight Mystery Gift">
+              <div class="mystery-gift-box">
+                <div class="m-box-lid">
+                  <div class="m-ribbon-v"></div>
+                </div>
+                <div class="m-box-body">
+                  <div class="m-ribbon-v"></div>
+                  <div class="m-ribbon-h"></div>
+                </div>
+              </div>
+              <span class="mystery-box-label">Celestial Twilight</span>
+            </div>
+          </div>
+
+          <!-- Reveal Message Card -->
+          <div id="mystery-reveal-card" class="mystery-reveal-card hidden">
+            <p id="mystery-reveal-text" class="mystery-reveal-text">"..."</p>
+          </div>
+
+          <div style="margin-top: 1.25rem;">
+            <button id="btn-mystery-continue" class="magic-btn btn-primary-glow hidden" aria-label="Enter The Magic">
+              <span>Enter The Magic ✨</span>
+            </button>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ===================================================================
+           SCREEN 2: THE MAGIC BEGINS & CONNECT THE STARS
+           =================================================================== -->
+      <section id="screen-2" class="screen" aria-label="Screen 2 - The Magic Begins">
+
+        <!-- Act 2A: The Magic Begins -->
+        <div id="screen-2-magic" class="sub-scene">
+          <!-- Floating Butterflies & Magic Atmosphere -->
+          <div class="butterflies-scene" aria-hidden="true">
+            <div class="butterfly bf-1">
+              <div class="butterfly-wing left"></div>
+              <div class="butterfly-wing right"></div>
+            </div>
+            <div class="butterfly bf-2">
+              <div class="butterfly-wing left"></div>
+              <div class="butterfly-wing right"></div>
+            </div>
+            <div class="butterfly bf-3">
+              <div class="butterfly-wing left"></div>
+              <div class="butterfly-wing right"></div>
+            </div>
+          </div>
+
+          <!-- Glassmorphism Anticipation Card -->
+          <div class="glass-card anticipation-card">
+            <div class="anticipation-line" id="line-1">
+              <span class="star-accent">✦</span>
+              <span>Some days are special...</span>
+            </div>
+
+            <div class="anticipation-line" id="line-2">
+              <span class="star-accent">✦</span>
+              <span>Some moments are unforgettable...</span>
+            </div>
+
+            <h2 class="anticipation-climax" id="line-climax">
+              But today is YOUR day! 💜
+            </h2>
+
+            <button id="btn-magic-next" class="magic-btn btn-secondary-glow hidden" aria-label="Tell Me More">
+              <span>Tell Me More ✨</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Act 2B: Connect the Stars (Constellation Puzzle) -->
+        <div id="screen-2-constellation" class="sub-scene hidden">
+          <p class="mystery-text">Celestial Birthday Starlight...</p>
+          <h2 class="gradient-heading">Connect the Stars ✨</h2>
+          <p class="reveal-birthday-subtitle" style="margin-bottom: 0.6rem;">Drag or tap across the glowing stars to
+            weave your birthday constellation.</p>
+
+          <div class="constellation-wrapper">
+            <div class="constellation-stage">
+              <canvas id="constellation-canvas"></canvas>
+            </div>
+
+            <div class="constellation-controls">
+              <button id="btn-constellation-auto" class="btn-constellation-auto" title="Auto-connect stars">
+                Auto-Connect ✦
+              </button>
+            </div>
+
+            <div id="constellation-reveal-box" class="constellation-reveal-box hidden">
+              <h3 class="constellation-reveal-title">Constellation of Joy ✦</h3>
+              <p class="constellation-reveal-msg">"Your life deserves to shine as brightly as these stars."</p>
+            </div>
+
+            <button id="btn-constellation-continue" class="magic-btn btn-primary-glow hidden"
+              aria-label="On to the Cake">
+              <span>On to the Cake 🎂</span>
+            </button>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ===================================================================
+           SCREEN 3: THE BIG BIRTHDAY REVEAL & FLOATING WISH BALLOONS
+           =================================================================== -->
+      <section id="screen-3" class="screen" aria-label="Screen 3 - The Big Birthday Reveal">
+
+        <!-- Act 3A: The Birthday Cake -->
+        <div id="screen-3-cake" class="sub-scene cake-experience">
+
+          <!-- Floating Side Balloons -->
+          <div class="balloons-side balloons-left" aria-hidden="true">
+            <div class="balloon balloon-purple"></div>
+            <div class="balloon balloon-gold"></div>
+          </div>
+          <div class="balloons-side balloons-right" aria-hidden="true">
+            <div class="balloon balloon-lavender"></div>
+            <div class="balloon balloon-purple" style="top: 100px; right: 40px; animation-delay: -1s;"></div>
+          </div>
+
+          <!-- 3D Handcrafted Birthday Cake -->
+          <div class="cake-stage" id="cake-stage">
+            <!-- 5 Striped Birthday Candles with Flames -->
+            <div class="candles-container">
+              <div class="candle unlit" data-candle="1">
+                <div class="candle-flame"></div>
+                <div class="candle-wick"></div>
+                <div class="candle-stick"></div>
+              </div>
+              <div class="candle unlit" data-candle="2">
+                <div class="candle-flame"></div>
+                <div class="candle-wick"></div>
+                <div class="candle-stick"></div>
+              </div>
+              <div class="candle unlit" data-candle="3">
+                <div class="candle-flame"></div>
+                <div class="candle-wick"></div>
+                <div class="candle-stick"></div>
+              </div>
+              <div class="candle unlit" data-candle="4">
+                <div class="candle-flame"></div>
+                <div class="candle-wick"></div>
+                <div class="candle-stick"></div>
+              </div>
+              <div class="candle unlit" data-candle="5">
+                <div class="candle-flame"></div>
+                <div class="candle-wick"></div>
+                <div class="candle-stick"></div>
+              </div>
+            </div>
+
+            <!-- Cake Tiers -->
+            <div class="tier-top">
+              <div class="frosting-drips-top"></div>
+            </div>
+            <div class="tier-middle">
+              <div class="frosting-drips-middle"></div>
+              <div class="pearl-piping"></div>
+            </div>
+            <div class="tier-bottom">
+              <div class="frosting-drips-bottom"></div>
+              <div class="gold-filigree"></div>
+            </div>
+
+            <div class="cake-plate"></div>
+          </div>
+
+          <!-- Interactive Candle Button -->
+          <button id="btn-light-candles" class="magic-btn btn-candle-glow" aria-label="Light Up the Candles">
+            <span>Light Up the Candles 🕯️</span>
+          </button>
+
+          <!-- Grand Birthday Reveal Text & Next Button -->
+          <div id="cake-reveal-box" class="cake-reveal-content hidden">
+            <h1 class="reveal-birthday-title">HAPPY BIRTHDAY! 🎂</h1>
+            <p class="reveal-birthday-subtitle">Today is all about celebrating YOU.</p>
+            <button id="btn-cake-next" class="magic-btn btn-primary-glow" aria-label="Pop Your Wish Balloons">
+              <span>Pop Your Wish Balloons 🎈</span>
+            </button>
+          </div>
+
+        </div>
+
+        <!-- Act 3B: Floating Wish Balloons -->
+        <div id="screen-3-balloons" class="sub-scene hidden">
+          <p class="mystery-text">Wishes Floating in the Air...</p>
+          <h2 class="gradient-heading">Floating Wish Balloons 🎈</h2>
+          <p class="reveal-birthday-subtitle" style="margin-bottom: 0.5rem;">Tap or click each balloon to reveal a
+            unique birthday wish for your year ahead!</p>
+
+          <div class="wish-balloons-wrapper">
+            <div id="balloon-counter-badge" class="balloon-counter-badge">Balloons Popped: 0 / 5</div>
+
+            <div class="wish-balloons-grid" role="group" aria-label="Five floating birthday wish balloons">
+              <!-- Balloon 1 -->
+              <div class="wish-balloon-slot">
+                <div class="interactive-wish-balloon wb-1" tabindex="0" role="button"
+                  aria-label="Pop violet wish balloon"></div>
+                <div class="balloon-wish-card hidden">"May you always find peace in the quiet moments and joy in the
+                  loud ones."</div>
+              </div>
+              <!-- Balloon 2 -->
+              <div class="wish-balloon-slot">
+                <div class="interactive-wish-balloon wb-2" tabindex="0" role="button"
+                  aria-label="Pop gold wish balloon"></div>
+                <div class="balloon-wish-card hidden">"May success meet you at every corner and gratitude guide your
+                  steps."</div>
+              </div>
+              <!-- Balloon 3 -->
+              <div class="wish-balloon-slot">
+                <div class="interactive-wish-balloon wb-3" tabindex="0" role="button"
+                  aria-label="Pop lavender wish balloon"></div>
+                <div class="balloon-wish-card hidden">"May your heart remain brave, tender, and open to life's wonders."
+                </div>
+              </div>
+              <!-- Balloon 4 -->
+              <div class="wish-balloon-slot">
+                <div class="interactive-wish-balloon wb-4" tabindex="0" role="button"
+                  aria-label="Pop purple wish balloon"></div>
+                <div class="balloon-wish-card hidden">"May you be surrounded by people who lift you higher and love you
+                  deeper."</div>
+              </div>
+              <!-- Balloon 5 -->
+              <div class="wish-balloon-slot">
+                <div class="interactive-wish-balloon wb-5" tabindex="0" role="button"
+                  aria-label="Pop rose wish balloon"></div>
+                <div class="balloon-wish-card hidden">"May this year be your happiest, brightest, and most magical
+                  chapter yet!"</div>
+              </div>
+            </div>
+
+            <div id="balloons-complete-box" class="balloons-complete-box hidden">
+              All 5 Birthday Wishes Unlocked! 🌟
+            </div>
+
+            <button id="btn-balloons-continue" class="magic-btn btn-primary-glow hidden" aria-label="To the Heart">
+              <span>To the Heart 💌</span>
+            </button>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ===================================================================
+           SCREEN 4: A MESSAGE FROM THE HEART & SCRATCH TO REVEAL
+           =================================================================== -->
+      <section id="screen-4" class="screen" aria-label="Screen 4 - A Message From the Heart">
+
+        <!-- Act 4A: The Envelope & Letter -->
+        <div id="screen-4-letter" class="sub-scene envelope-screen">
+          <p class="envelope-pretitle">A little message, just for you...</p>
+
+          <!-- 3D Envelope Display -->
+          <div class="envelope-container" id="envelope-box" role="button" tabindex="0"
+            aria-label="Open your birthday letter">
+            <div class="envelope-wrapper">
+              <div class="envelope-flap">
+                <div class="wax-seal">💜</div>
+              </div>
+              <div class="envelope-pocket"></div>
+              <div class="envelope-back"></div>
+              <div class="letter-sheet"></div>
+            </div>
+          </div>
+
+          <!-- Initial Button to Open Letter -->
+          <button id="btn-open-letter" class="magic-btn btn-primary-glow" aria-label="Open Your Letter">
+            <span>Open Your Letter 💌</span>
+          </button>
+
+          <!-- Expanded Parchment Letter with Typewriter Reveal -->
+          <div id="expanded-letter" class="expanded-letter-card hidden">
+            <div class="letter-header-decor">
+              <div class="letter-crest">
+                <span>✦</span>
+                <span>From the Heart</span>
+              </div>
+              <button id="btn-skip-typing" class="btn-skip-typing" title="Skip typing animation">
+                Skip ⚡
+              </button>
+            </div>
+
+            <div class="letter-body" id="letter-content" aria-live="polite"></div>
+
+            <div style="text-align: center; margin-top: 1.5rem;">
+              <button id="btn-letter-next" class="magic-btn btn-gold-glow hidden" aria-label="Scratch Your Blessing">
+                <span>Scratch Your Blessing ✨</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Act 4B: Scratch to Reveal -->
+        <div id="screen-4-scratch" class="sub-scene hidden">
+          <p class="mystery-text">Hidden Under Golden Stardust...</p>
+          <h2 class="gradient-heading">Scratch to Reveal ✨</h2>
+          <p class="reveal-birthday-subtitle" style="margin-bottom: 0.6rem;">Use your finger or mouse to scratch away
+            the golden foil!</p>
+
+          <div class="scratch-card-wrapper">
+            <div class="scratch-stage">
+              <div class="scratch-underlayer" id="scratch-underlayer">
+                <div class="scratch-underlayer-icon">👑</div>
+                <p class="scratch-blessing-text">
+                  "May this upcoming year bring extraordinary breakthroughs, quiet peace, joyful reunions, and dreams
+                  unfolding even more beautifully than you imagined. Happy Birthday! 💜"
+                </p>
+              </div>
+              <canvas id="scratch-canvas"></canvas>
+            </div>
+
+            <button id="btn-scratch-reveal" class="btn-scratch-fallback">
+              Reveal Blessing 🪄
+            </button>
+
+            <div id="scratch-complete-badge" class="scratch-complete-badge hidden">
+              Blessing Fully Revealed! 🌟
+            </div>
+
+            <button id="btn-scratch-continue" class="magic-btn btn-gold-glow hidden" aria-label="Discover Your Fortune">
+              <span>Discover Your Fortune 🔮</span>
+            </button>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ===================================================================
+           SCREEN 5: BIRTHDAY FORTUNE GENERATOR & THE GRAND FINALE
+           =================================================================== -->
+      <section id="screen-5" class="screen" aria-label="Screen 5 - The Grand Finale">
+
+        <!-- Act 5A: Birthday Fortune Generator -->
+        <div id="screen-5-fortune" class="sub-scene">
+          <p class="mystery-text">Celestial Birthday Wisdom...</p>
+          <h2 class="gradient-heading">Birthday Fortune Generator 🔮</h2>
+          <p class="reveal-birthday-subtitle" style="margin-bottom: 0.6rem;">Gaze into the celestial orb to discover
+            what the universe holds for you...</p>
+
+          <div class="fortune-generator-wrapper">
+            <div class="orb-stage">
+              <div class="fortune-crystal-orb" id="fortune-crystal-orb" role="button" tabindex="0"
+                aria-label="Magical Birthday Crystal Orb"></div>
+              <div class="orb-ring"></div>
+            </div>
+
+            <button id="btn-discover-fortune" class="magic-btn btn-primary-glow"
+              aria-label="Discover Your Birthday Blessing">
+              <span>Discover Your Birthday Blessing 🔮</span>
+            </button>
+
+            <!-- Revealed Fortune Card -->
+            <div id="fortune-display-card" class="fortune-display-card hidden">
+              <p id="fortune-blessing-text" class="fortune-blessing-text">"..."</p>
+            </div>
+
+            <button id="btn-fortune-continue" class="magic-btn btn-gold-glow hidden"
+              aria-label="Enter The Grand Finale">
+              <span>Enter The Grand Finale 🎆</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Act 5B: The Grand Finale -->
+        <div id="screen-5-finale" class="sub-scene hidden">
+          <div class="glass-card finale-card">
+            <div class="finale-crown">👑</div>
+
+            <h1 class="finale-title">MAKE A WISH! ✨</h1>
+
+            <p class="finale-subtitle">
+              May all the beautiful things you dream of find their way to you.
+            </p>
+
+            <h2 class="finale-climax">
+              Your day. Your happiness. Your magic. 💜
+            </h2>
+
+            <div class="finale-actions">
+              <button id="btn-restart" class="magic-btn btn-secondary-glow" aria-label="Celebrate Again">
+                <span>Celebrate Again 🎉</span>
+              </button>
+              <button id="btn-share" class="magic-btn btn-primary-glow" aria-label="Share This Surprise">
+                <span>Share This Surprise 💌</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+    </div>
+
+    <!-- Hidden floating elements container for Finale -->
+    <div id="finale-floaters" aria-hidden="true"></div>
+
+  </main>
+
+  <!-- Interactive Toast Notification -->
+  <div id="toast" class="toast-notice" role="status" aria-live="polite">
+    <span>✨</span>
+    <span id="toast-message">Copied to clipboard!</span>
+  </div>
+
+  <!-- Scripts -->
+  <script src="config.js"></script>
+  <script src="js/config-manager.js"></script>
+  <script src="js/theme-manager.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/canvas-effects.js"></script>
+  <script src="js/typewriter.js"></script>
+  <script src="js/interactive-features.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+
+</html>
