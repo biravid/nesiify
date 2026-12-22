@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Surprise Website — Client Details Form</title>
+    <style>
+        :root {
+            --bg-1: #fff5f8;
+            --bg-2: #f0f7ff;
+            --card: #ffffff;
+            --border: #e5d8e2;
+            --primary: #d6336c;
+            --primary-dark: #b02254;
+            --accent: #2563eb;
+            --text: #1f2430;
+            --muted: #5c6475;
+            --soft: #fdf2f6;
+            --success: #15803d;
+            --radius: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+            color: var(--text);
+            background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 100%);
+            min-height: 100vh;
+            line-height: 1.5;
+            padding: 20px 14px 80px;
+        }
+
+        .container {
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        .hero-header {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px 22px;
+            margin-bottom: 18px;
+            box-shadow: 0 8px 24px rgba(180, 70, 120, 0.08);
+            text-align: center;
+        }
+
+        .hero-header h1 {
+            margin: 0 0 8px;
+            font-size: 1.55rem;
+            color: var(--primary-dark);
+        }
+
+        .hero-header p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .top-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 16px;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 10px;
+            padding: 10px 16px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background: #eef2ff;
+            color: #1e40af;
+            border: 1px solid #c7d2fe;
+        }
+
+        .btn-outline {
+            background: #fff;
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: #fff;
+        }
+
+        .notice-banner {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            color: #854d0e;
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin-bottom: 18px;
+            font-size: 0.9rem;
+        }
+
+        .section-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 16px rgba(31, 36, 48, 0.04);
+        }
+
+        .section-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 8px;
+            border-bottom: 1px solid #f1e8ef;
+            padding-bottom: 10px;
+            margin-bottom: 16px;
+        }
+
+        .section-head h2 {
+            margin: 0;
+            font-size: 1.15rem;
+            color: var(--primary-dark);
+        }
+
+        .page-pill {
+            font-size: 0.78rem;
+            font-weight: 700;
+            background: var(--soft);
+            color: var(--primary-dark);
+            padding: 3px 10px;
+            border-radius: 999px;
+            border: 1px solid #f5c2d7;
+        }
+
+        .section-desc {
+            margin: -8px 0 14px;
+            font-size: 0.88rem;
+            color: var(--muted);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        @media (max-width: 640px) {
+            .grid-2, .grid-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .field {
+            margin-bottom: 14px;
+        }
+
+        .field:last-child {
+            margin-bottom: 0;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .hint {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--muted);
+            margin-bottom: 5px;
+        }
+
+        input[type="text"],
+        input[type="datetime-local"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #d5cad3;
+            border-radius: 10px;
+            font-size: 0.93rem;
+            font-family: inherit;
+            background: #fcfbfd;
+            color: var(--text);
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(214, 51, 108, 0.12);
+            background: #fff;
+        }
+
+        textarea {
+            min-height: 82px;
+            resize: vertical;
+        }
+
+        .sub-box {
+            background: #faf8fb;
+            border: 1px dashed #decad8;
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 12px;
+        }
+
+        .sub-box-title {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--primary-dark);
+            margin: 0 0 10px;
+        }
+
+        .media-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .media-row input[type="text"] {
+            flex: 1 1 200px;
+        }
+
+        .file-pick-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 9px 12px;
+            border-radius: 10px;
+            background: #f3f4f6;
+            border: 1px solid #d1d5db;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 0;
+            white-space: nowrap;
+        }
+
+        .file-pick-label input[type="file"] {
+            display: none;
+        }
+
+        .thumb-preview {
+            width: 44px;
+            height: 44px;
+            border-radius: 8px;
+            object-fit: cover;
+            border: 1px solid var(--border);
+            display: none;
+        }
+
+        .toggle-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .output-box {
+            background: #141824;
+            color: #e5e7eb;
+            border-radius: 12px;
+            padding: 16px;
+            font-family: Consolas, Monaco, monospace;
+            font-size: 0.82rem;
+            white-space: pre-wrap;
+            word-break: break-word;
+            max-height: 380px;
+            overflow-y: auto;
+            margin-top: 14px;
+        }
+
+        .status-toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #111827;
+            color: #fff;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+            z-index: 999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+        }
+
+        .status-toast.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="hero-header">
+            <h1>💖 Custom Surprise Website — Client Intake Form</h1>
+            <p>Look at the sample website page-by-page and fill in your details below. Leave any optional field blank (or keep its default text) if you want the same style as the sample.</p>
+            <div class="top-actions">
+                <button type="button" class="btn btn-outline" id="fillSampleBtn">✨ Preview Sample Values</button>
+                <button type="button" class="btn btn-outline" id="clearFormBtn">🧹 Clear All Fields</button>
+                <button type="button" class="btn btn-secondary" id="copyFormLinkBtn">🔗 Copy Form Link</button>
+            </div>
+        </header>
+
+        <div class="notice-banner">
+            <strong>📸 Photos &amp; Songs Note:</strong> When you pick a photo or MP3 file below, this form records its filename locally for reference (nothing is uploaded online). Please send your selected photos and 2 MP3 songs separately via WhatsApp / Drive along with the exported form text.
+        </div>
+
+        <form id="intakeForm">
+            <!-- 1. BASIC DETAILS -->
+            <section class="section-card">
+                <div class="section-head">
+                    <h2>1. Basic Details</h2>
+                    <span class="page-pill">Used Across All Pages</span>
+                </div>
+                <div class="grid-2">
+                    <div class="field">
+                        <label for="recipientName">Recipient Name *</label>
+                        <span class="hint">Person receiving this surprise (e.g. Santhosh)</span>
+                        <input type="text" id="recipientName" placeholder="e.g. Santhosh">
+                    </div>
+                    <div class="field">
+                        <label for="senderName">Sender Name *</label>
+                        <span class="hint">Person sending this surprise (e.g. Hashini)</span>
+                        <input type="text" id="senderName" placeholder="e.g. Hashini">
+                    </div>
+                    <div class="field">
+                        <label for="occasion">Occasion</label>
+                        <select id="occasion">
+                            <option value="Birthday">Birthday</option>
+                            <option value="Anniversary">Anniversary</option>
+                            <option value="Proposal / Love Surprise">Proposal / Love Surprise</option>
+                            <option value="Special Day / Other">Special Day / Other</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="monogram">Couple Initials / Wax Seal</label>
+                        <span class="hint">Shown on the Page 10 letter watermark &amp; wax seal (e.g. H ♡ S)</span>
+                        <input type="text" id="monogram" placeholder="e.g. H ♡ S">
+                    </div>
+                    <div class="field">
+                        <label for="stampNumber">Special Date / Stamp Code</label>
+                        <span class="hint">4 digits on the airmail stamp (e.g. 0824 or 1412)</span>
+                        <input type="text" id="stampNumber" placeholder="e.g. 1214">
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. COVER PAGE -->
+            <section class="section-card">
+                <div class="section-head">
+                    <h2>2. Cover Screen</h2>
+                    <span class="page-pill">Page 0 (YES / NO Screen)</span>
+                </div>
+                <div class="field">
+                    <label for="proposalTitle">Main Heading</label>
+                    <span class="hint">Sample: "There is something my heart has been trying to tell you..."</span>
+                    <input type="text" id="proposalTitle" placeholder="Keep default or enter custom heading">
+                </div>
+                <div class="field">
+                    <label for="proposalSubtitle">Subtitle (2 short lines)</label>
+                    <span class="hint">Sample: "Forget everything around you for a few minutes. This little journey was made with one heart, for another. 💖✨"</span>
+                    <textarea id="proposalSubtitle" placeholder="Keep default or enter custom subtitle"></textarea>
+                </div>
+                <div class="field">
+                    <label for="noJokes">Funny "NO" Button Tease Lines (Optional)</label>
+                    <span class="hint">Shown when they tap NO. Leave blank to auto-update sample lines with your names.</span>
+                    <textarea id="noJokes" placeholder="Optional: 1 line per tease, or leave blank for auto"></textarea>
+                </div>
+            </section>
+
+            <!-- 3. COUNTDOWN -->
+            <section class="section-card">
+                <div class="section-head">
+                    <h2>3. Countdown Timer</h2>
+                    <span class="page-pill">Page 1</span>
+                </div>
+                <div class="grid-2">
+                    <div class="field">
+                        <label for="eventDate">Target Event Date &amp; Time *</label>
+                        <span class="hint">Date the countdown counts toward</span>
+                        <input type="datetime-local" id="eventDate">
+                    </div>
+                    <div class="field">
+                        <label for="countdownTitle">Countdown Heading</label>
+                        <span class="hint">Sample: "Some moments are worth waiting for... and this one is ours. ⏳💖"</span>
+                        <input type="text" id="countdownTitle" placeholder="Keep default or enter custom text">
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. FILM REEL -->
+            <section class="section-card">
+                <div class="section-head">
+                    <h2>4. Cinematic Film Reel</h2>
+                    <span class="page-pill">Page 2 (3 Frames)</span>
+                </div>
+                <div class="sub-box">
+                    <p class="sub-box-title">Frame 1</p>
+                    <div class="grid-2">
+                        <div class="field">
+                            <label>Photo 1</label>
+                            <div class="media-row">
+                                <input type="text" id="filmPhoto1" placeholder="Filename or description">
+                                <label class="file-pick-label">📷 Pick<input type="file" accept="image/*" data-target="filmPhoto1"></label>
+                                <img class="thumb-preview" data-preview="filmPhoto1" alt="Preview">
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label for="filmCap1">Caption 1</label>
+                            <input type="text" id="filmCap1" placeholder="e.g. The little beginning that became us">
+                        </div>
+                    </div>
+                </div>
+                <div class="sub-box">
+                    <p class="sub-box-title">Frame 2</p>
+                    <div class="grid-2">
+                        <div class="field">
+                            <label>Photo 2</label>
+                            <div class="media-row">
+                                <input type="text" id="filmPhoto2" placeholder="Filename or description">
+                                <label class="file-pick-label">📷 Pick<input type="file" accept="image/*" data-target="filmPhoto2"></label>
+                                <img class="thumb-preview" data-preview="filmPhoto2" alt="Preview">
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label for="filmCap2">Caption 2</label>
+                            <input type="text" id="filmCap2" placeholder="e.g. Somewhere along the way, you became home">
+                        </div>
+                    </div>
+                </div>
+                <div class="sub-box">
+                    <p class="sub-box-title">Frame 3</p>
+                    <div class="grid-2">
+                        <div class="field">
+                            <label>Photo 3</label>
+                            <div class="media-row">
+                                <input type="text" id="filmPhoto3" placeholder="Filename or description">
+                                <label class="file-pick-label">📷 Pick<input type="file" accept="image/*" data-target="filmPhoto3"></label>
+                                <img class="thumb-preview" data-preview="filmPhoto3" alt="Preview">
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label for="filmCap3">Caption 3</label>
+                            <input type="text" id="filmCap3" placeholder="e.g. Every moment became precious">
+                        </div>
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="filmQuote">Quote Below Film Reel (Optional)</label>
+                    <input type="text" id="filmQuote" placeholder="Leave blank to auto-update with Recipient Name">
+                </div>
+            </section>
+
+            <!-- 5. CELEBRATION / BIRTHDAY CARD -->
+            <section class="section-card">
+                <div class="section-head">
+                    <h2>5. Celebration Showcase Card</h2>
+                    <span class="page-pill">Page 3</span>
+                </div>
+                <div class="grid-2">
+                    <div class="field">
+                        <label for="hbdBgText">Big Background Word</label>
+                        <input type="text" id="hbdBgText" placeholder="e.g. HAPPY">
+                    </div>
+                    <div class="field">
+                        <label for="hbdOverlayText">Script Overlay Word</label>
+                        <input type="text" id="hbdOverlayText" placeholder="e.g. birthday (or anniversary)">
+                    </div>
+                    <div class="field">
+                        <label for="sticker1">Sticker Badge 1</label>
+                        <input type="text" id="sticker1" placeholder="e.g. MY KING 👑">
+                    </div>
+                    <div class="field">
+                        <label for="sticker2">Sticker Badge 2</label>
+                        <input type="text" id="sticker2" placeholder="e.g. MY ROCK 💖">
+                    </div>
+                </div>
+                <div class="field">
+                    <label>Center Solo Photo</label>
+                    <div class="media-row">
+                        <input type="text" id="birthdayPhoto" placeholder="Best solo photo filename">
+                        <label class="file-pick-label">📷 Pick<input type="file" accept="image/*" data-target="birthdayPhoto"></label>
+                        <img class="thumb-preview" data-preview="birthdayPhoto" alt="Preview">
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="birthdayMessage">Wish Message Below Photo</label>
+                    <textarea id="birthdayMessage" placeholder="Write a short wish message..."></textarea>
+                </div>
+            </section>
+
+            <!-- 6. GIFT UNBOXING -->
+            <section class="section-card">
+                <div class="section-head">
+                    <h2>6. Interactive Gift Box</h2>
+                    <span class="page-pill">Page 4</span>
+                </div>
+                <div class="field">
+                    <label for="giftBoxTitle">Tap Instruction (Optional)</label>
+                    <input type="text" id="giftBoxTitle" placeholder="Sample: Tap the little gift I have been keeping for you... 🎁">
+                </div>
+                <div class="field">
+                    <label for="giftRevealedTitle">Revealed Heading</label>
+                    <input type="text" id="giftRevealedTitle" placeholder="e.g. You are the sweetest gift life ever gave me">
+                </div>
+                <div class="field">
+                    <label for="giftRevealedMessage">Revealed Heartfelt Message</label>
+                    <textarea id="giftRevealedMessage" placeholder="Message shown after unwrapping the gift..."></textarea>
+                </div>
+                <div class="field">
+                    <label>Surprise Photo Inside Gift</label>
+                    <div class="media-row">
+                        <input type="text" id="giftRevealPhoto" placeholder="Filename">
+                        <label class="file-pick-label">📷 Pick<input type="file" accept="image/*" data-target="giftRevealPhoto"></label>
+                        <img class="thumb-preview" data-preview="giftRevealPhoto" alt="Preview">
+                    </div>
+                </div>
+            </section>
+
+            <!-- 7. MUSIC & VINYL -->
+            <section class="section-card">
+                <div class="section-head">
+                    <h2>7. Music &amp; Vinyl Album Player</h2>
+                    <span class="page-pill">Background + Page 5</span>
+                </div>
+                <div class="grid-2">
+                    <div class="field">
+                        <label>Background Song (MP3 throughout site)</label>
+                        <div class="media-row">
+                            <input type="text" id="audioUrl" placeholder="Song name / MP3 filename">
+                            <label class="file-pick-label">🎵 Pick<input type="file" accept="audio/*" data-target="audioUrl"></label>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label>Vinyl Player Song (MP3 for Page 5)</label>
+                        <div class="media-row">
+                            <input type="text" id="lofiAudioUrl" placeholder="Song name / MP3 filename">
+                            <label class="file-pick-label">🎵 Pick<input type="file" accept="audio/*" data-target="lofiAudioUrl"></label>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="cdSongTitle">Vinyl Song Display Title</label>
+                        <input type="text" id="cdSongTitle" placeholder="e.g. A Song That Sounds Like Us">
+                    </div>
+                    <div class="field">
+                        <label for="cdSongSub">Vinyl Song Subtitle</label>
+                        <input type="text" id="cdSongSub" placeholder="Short note about why this song is special">
+                    </div>
+                </div>
+                <div class="field">
+                    <label>Vinyl Album Cover Photo</label>
+                    <div class="media-row">
+                        <input type="text" id="vinylCoverPhoto" placeholder="Filename (also shown on vinyl center label)">
+                        <label class="file-pick-label">📷 Pick<input type="file" accept="image/*" data-target="vinylCoverPhoto"></label>
+                        <img class="thumb-preview" data-preview="vinylCoverPhoto" alt="Preview">
+                    </div>
+                </div>
+            </section>
+
+            <!-- 8. BALLOON POP WISHES -->
+            <section class="section-card">
+                <div class="section-head">
+                    <h2>8. Balloon Pop Wishes</h2>
+                    <span class="page-pill">Page 6 (5 Balloons)</span>
+                </div>
+                <p class="section-desc">Note: Page 7 in the sample is the cute interactive Kitty Reaction showcase (preset, no details needed).</p>
+                <div id="balloonFields"></div>
+            </section>
+
+            <!-- 9. SCRATCH CARD -->
+            <section class="section-card">
+                <div class="section-head">
+                    <h2>9. Scratch Card Reveal</h2>
+                    <span class="page-pill">Page 8</span>
+                </div>
+                <div class="grid-2">
+                    <div class="field">
+                        <label for="scratchEdition">Foil Header Text</label>
+                        <input type="text" id="scratchEdition" placeholder="e.g. SANTHOSH'S BIRTHDAY EDITION">
+                    </div>
+                    <div class="field">
+                        <label>Hidden Photo Under Scratch Foil</label>
+                        <div class="media-row">
+                            <input type="text" id="scratchPhoto" placeholder="Filename">
+                            <label class="file-pick-label">📷 Pick<input type="file" accept="image/*" data-target="scratchPhoto"></label>
+                            <img class="thumb-preview" data-preview="scratchPhoto" alt="Preview">
+                        </div>
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="scratchCaption">Caption Shown After Scratching</label>
+                    <input type="text" id="scratchCaption" placeholder="Short romantic caption after reveal">
+                </div>
+            </section>
+
+            <!-- 10. MEMORY CAM POLAROID GALLERY -->
+            <section class="section-card">
+                <div class="section-head">
+                    <h2>10. Memory Cam Polaroid Gallery</h2>
+                    <span class="page-pill">Page 9 (5 Memories)</span>
+                </div>
+                <div id="galleryFields"></div>
+            </section>
+
+            <!-- 11. SECRET LETTER & HEART LOCKET -->
+            <section class="section-card">
+                <div class="section-head">
+                    <h2>11. Secret Passcode Letter &amp; Heart Locket</h2>
+                    <span class="page-pill">Page 10</span>
+                </div>
+                <div class="grid-2">
+                    <div class="field">
+                        <label for="letterPassword">Secret Passcode *</label>
+                        <span class="hint">Word or number to unlock the letter (e.g. 143 or nickname)</span>
+                        <input type="text" id="letterPassword" placeholder="e.g. 143">
+                    </div>
+                    <div class="field">
+                        <label for="passwordHint">Passcode Hint</label>
+                        <span class="hint">Hint shown if they forget</span>
+                        <input type="text" id="passwordHint" placeholder="e.g. Hint: Our special 4-digit year 💖">
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="letterTitle">Letter Title</label>
+                    <input type="text" id="letterTitle" placeholder="e.g. A Letter I Have Written a Hundred Times in My Heart">
+                </div>
+                <div class="field">
+                    <label for="letterContent">Full Secret Love Letter (Tamil / English / Tanglish)</label>
+                    <textarea id="letterContent" style="min-height: 150px;" placeholder="Write your full heartfelt letter here..."></textarea>
+                </div>
+                <div class="grid-2">
+                    <div class="field">
+                        <label>Heart Locket — Left Photo</label>
+                        <div class="media-row">
+                            <input type="text" id="locketLeft" placeholder="Filename">
+                            <label class="file-pick-label">📷 Pick<input type="file" accept="image/*" data-target="locketLeft"></label>
+                            <img class="thumb-preview" data-preview="locketLeft" alt="Preview">
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label>Heart Locket — Right Photo</label>
+                        <div class="media-row">
+                            <input type="text" id="locketRight" placeholder="Filename">
+                            <label class="file-pick-label">📷 Pick<input type="file" accept="image/*" data-target="locketRight"></label>
+                            <img class="thumb-preview" data-preview="locketRight" alt="Preview">
+                        </div>
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="locketCaption">Heart Locket Caption</label>
+                    <input type="text" id="locketCaption" placeholder="e.g. Two hearts, countless memories, one story. ❤️">
+                </div>
+            </section>
+
+            <!-- 12. LOVE QUIZ -->
+            <section class="section-card">
+                <div class="section-head">
+                    <h2>12. Love Quiz</h2>
+                    <span class="page-pill">Page 11 (3 Questions)</span>
+                </div>
+                <div id="quizFields"></div>
+            </section>
+
+            <!-- 13. GRAND FINALE -->
+            <section class="section-card">
+                <div class="section-head">
+                    <h2>13. Grand Finale</h2>
+                    <span class="page-pill">Page 12 (Final Screen)</span>
+                </div>
+                <div class="field">
+                    <label>Full-Screen Finale Background Photo</label>
+                    <div class="media-row">
+                        <input type="text" id="finalePhoto" placeholder="Best couple/hero photo filename">
+                        <label class="file-pick-label">📷 Pick<input type="file" accept="image/*" data-target="finalePhoto"></label>
+                        <img class="thumb-preview" data-preview="finalePhoto" alt="Preview">
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div class="field">
+                        <label for="finaleBadge">Top Ribbon Badge</label>
+                        <input type="text" id="finaleBadge" placeholder="e.g. ✨ FOREVER & ALWAYS • MADE BY ... ✨">
+                    </div>
+                    <div class="field">
+                        <label for="finaleTitle">Finale Main Heading</label>
+                        <input type="text" id="finaleTitle" placeholder="e.g. Happy Birthday, My Love ❤️">
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="finaleSubtitle">Finale Subtitle</label>
+                    <input type="text" id="finaleSubtitle" placeholder="Short romantic tagline">
+                </div>
+                <div class="field">
+                    <label for="finaleMessage">Finale Wishes / Closing Letter</label>
+                    <textarea id="finaleMessage" style="min-height: 130px;" placeholder="Write your final wishes message..."></textarea>
+                </div>
+                <div class="field">
+                    <label for="finaleSignature">Signature</label>
+                    <input type="text" id="finaleSignature" placeholder="e.g. Forever & Always Yours, Hashini 💕">
+                </div>
+            </section>
+
+            <!-- 14. OPTIONAL DOOR TRANSITIONS -->
+            <section class="section-card">
+                <div class="section-head">
+                    <h2>14. Between-Page Chapter Door Messages</h2>
+                    <span class="page-pill">Optional</span>
+                </div>
+                <label class="toggle-row">
+                    <input type="checkbox" id="keepDefaultTransitions" checked>
+                    <span>Keep default romantic chapter messages between pages (Recommended)</span>
+                </label>
+                <div id="customTransitionsBox" class="hidden" style="margin-top: 14px;">
+                    <div class="field">
+                        <label for="customTransitionsText">Custom Chapter Transition Notes</label>
+                        <span class="hint">List any custom bridge messages for Chapters 2–11 and Grand Finale</span>
+                        <textarea id="customTransitionsText" placeholder="Chapter 2: ...&#10;Chapter 3: ..."></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- EXPORT / SUBMIT BOX -->
+            <section class="section-card">
+                <div class="section-head">
+                    <h2>15. Finish &amp; Send Details</h2>
+                    <span class="page-pill">Export</span>
+                </div>
+                <p class="section-desc">Click <strong>Generate &amp; Copy</strong> to copy everything for WhatsApp/chat, or download as a file to share.</p>
+                <div class="top-actions" style="justify-content: flex-start;">
+                    <button type="button" class="btn btn-primary" id="generateCopyBtn">📋 Generate &amp; Copy Text</button>
+                    <button type="button" class="btn btn-success" id="downloadTxtBtn">⬇️ Download .TXT</button>
+                    <button type="button" class="btn btn-secondary" id="downloadJsonBtn">🧩 Download .JSON</button>
+                </div>
+                <div id="outputPreview" class="output-box hidden"></div>
+            </section>
+        </form>
+    </div>
+
+    <div id="statusToast" class="status-toast">Copied!</div>
+
+    <script>
+        (function () {
+            // Render Balloon fields (5)
+            const balloonFields = document.getElementById("balloonFields");
+            for (let i = 1; i <= 5; i++) {
+                const hasPhoto = i <= 2;
+                balloonFields.insertAdjacentHTML("beforeend", `
+                    <div class="sub-box">
+                        <p class="sub-box-title">Balloon ${i}</p>
+                        <div class="field">
+                            <label for="bTitle${i}">Title</label>
+                            <input type="text" id="bTitle${i}" placeholder="e.g. I wish you peaceful days">
+                        </div>
+                        <div class="field">
+                            <label for="bWish${i}">Wish Message</label>
+                            <textarea id="bWish${i}" placeholder="Write wish ${i}..."></textarea>
+                        </div>
+                        ${hasPhoto ? `
+                        <div class="field">
+                            <label>Reveal Photo (Optional)</label>
+                            <div class="media-row">
+                                <input type="text" id="bPhoto${i}" placeholder="Filename (optional)">
+                                <label class="file-pick-label">📷 Pick<input type="file" accept="image/*" data-target="bPhoto${i}"></label>
+                                <img class="thumb-preview" data-preview="bPhoto${i}" alt="Preview">
+                            </div>
+                        </div>` : ""}
+                    </div>
+                `);
+            }
+
+            // Render Memory Cam Gallery fields (5)
+            const galleryFields = document.getElementById("galleryFields");
+            for (let i = 1; i <= 5; i++) {
+                galleryFields.insertAdjacentHTML("beforeend", `
+                    <div class="sub-box">
+                        <p class="sub-box-title">Memory ${i}</p>
+                        <div class="grid-2">
+                            <div class="field">
+                                <label>Photo ${i}</label>
+                                <div class="media-row">
+                                    <input type="text" id="gPhoto${i}" placeholder="Filename">
+                                    <label class="file-pick-label">📷 Pick<input type="file" accept="image/*" data-target="gPhoto${i}"></label>
+                                    <img class="thumb-preview" data-preview="gPhoto${i}" alt="Preview">
+                                </div>
+                            </div>
+                            <div class="field">
+                                <label for="gDate${i}">Chapter / Date Stamp</label>
+                                <input type="text" id="gDate${i}" placeholder="e.g. Chapter ${i} — Special Moment">
+                            </div>
+                        </div>
+                        <div class="field">
+                            <label for="gCap${i}">Polaroid Caption ${i}</label>
+                            <input type="text" id="gCap${i}" placeholder="Short memory caption...">
+                        </div>
+                    </div>
+                `);
+            }
+
+            // Render Quiz fields (3)
+            const quizFields = document.getElementById("quizFields");
+            for (let i = 1; i <= 3; i++) {
+                quizFields.insertAdjacentHTML("beforeend", `
+                    <div class="sub-box">
+                        <p class="sub-box-title">Question ${i}</p>
+                        <div class="field">
+                            <label for="qText${i}">Question</label>
+                            <input type="text" id="qText${i}" placeholder="Enter question ${i}...">
+                        </div>
+                        <div class="grid-3">
+                            <div class="field">
+                                <label for="qOpt${i}_0">Option A</label>
+                                <input type="text" id="qOpt${i}_0" placeholder="Option A">
+                            </div>
+                            <div class="field">
+                                <label for="qOpt${i}_1">Option B</label>
+                                <input type="text" id="qOpt${i}_1" placeholder="Option B">
+                            </div>
+                            <div class="field">
+                                <label for="qOpt${i}_2">Option C</label>
+                                <input type="text" id="qOpt${i}_2" placeholder="Option C">
+                            </div>
+                        </div>
+                        <div class="grid-2">
+                            <div class="field">
+                                <label for="qAns${i}">Correct Option</label>
+                                <select id="qAns${i}">
+                                    <option value="0">Option A</option>
+                                    <option value="1">Option B</option>
+                                    <option value="2">Option C</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="qMsg${i}">Message When Correct</label>
+                                <input type="text" id="qMsg${i}" placeholder="e.g. You know us so well! ❤️">
+                            </div>
+                        </div>
+                    </div>
+                `);
+            }
+
+            // Handle local file name selection + image preview (no upload)
+            document.addEventListener("change", function (e) {
+                const input = e.target;
+                if (input.type !== "file" || !input.dataset.target) return;
+                const file = input.files && input.files[0];
+                if (!file) return;
+
+                const targetField = document.getElementById(input.dataset.target);
+                if (targetField) {
+                    targetField.value = file.name;
+                }
+
+                const previewImg = document.querySelector(`img[data-preview="${input.dataset.target}"]`);
+                if (previewImg && file.type.startsWith("image/")) {
+                    const reader = new FileReader();
+                    reader.onload = function (ev) {
+                        previewImg.src = ev.target.result;
+                        previewImg.style.display = "block";
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+
+            // Toggle optional transitions
+            const keepDefaultCheckbox = document.getElementById("keepDefaultTransitions");
+            const customTransitionsBox = document.getElementById("customTransitionsBox");
+            keepDefaultCheckbox.addEventListener("change", function () {
+                customTransitionsBox.classList.toggle("hidden", keepDefaultCheckbox.checked);
+            });
+
+            function val(id, fallback = "Keep Default") {
+                const el = document.getElementById(id);
+                if (!el) return fallback;
+                const v = (el.value || "").trim();
+                return v || fallback;
+            }
+
+            function showToast(msg) {
+                const toast = document.getElementById("statusToast");
+                toast.textContent = msg;
+                toast.classList.add("show");
+                setTimeout(() => toast.classList.remove("show"), 2400);
+            }
+
+            function collectDataObject() {
+                const balloons = [];
+                for (let i = 1; i <= 5; i++) {
+                    balloons.push({
+                        id: i,
+                        title: val(`bTitle${i}`),
+                        wish: val(`bWish${i}`),
+                        ...(i <= 2 ? { photo: val(`bPhoto${i}`, "None / Keep Default") } : {})
+                    });
+                }
+
+                const gallery = [];
+                for (let i = 1; i <= 5; i++) {
+                    gallery.push({
+                        slot: i,
+                        image: val(`gPhoto${i}`),
+                        date: val(`gDate${i}`),
+                        caption: val(`gCap${i}`)
+                    });
+                }
+
+                const quizQuestions = [];
+                for (let i = 1; i <= 3; i++) {
+                    const ansIdx = parseInt(document.getElementById(`qAns${i}`).value, 10) || 0;
+                    quizQuestions.push({
+                        question: val(`qText${i}`),
+                        options: [val(`qOpt${i}_0`), val(`qOpt${i}_1`), val(`qOpt${i}_2`)],
+                        correctIndex: ansIdx,
+                        message: val(`qMsg${i}`)
+                    });
+                }
+
+                const rawDate = document.getElementById("eventDate").value;
+                const formattedDate = rawDate ? (rawDate.length === 16 ? `${rawDate}:00` : rawDate) : "Keep Default";
+
+                return {
+                    basic: {
+                        recipientName: val("recipientName", ""),
+                        senderName: val("senderName", ""),
+                        occasion: val("occasion"),
+                        monogram: val("monogram"),
+                        stampNumber: val("stampNumber")
+                    },
+                    cover: {
+                        proposalTitle: val("proposalTitle"),
+                        proposalSubtitle: val("proposalSubtitle"),
+                        noJokes: val("noJokes", "Auto-update with names")
+                    },
+                    countdown: {
+                        eventDate: formattedDate,
+                        countdownTitle: val("countdownTitle")
+                    },
+                    filmReel: [
+                        { image: val("filmPhoto1"), caption: val("filmCap1") },
+                        { image: val("filmPhoto2"), caption: val("filmCap2") },
+                        { image: val("filmPhoto3"), caption: val("filmCap3") }
+                    ],
+                    filmQuote: val("filmQuote", "Auto-update with Recipient Name"),
+                    birthdayPage: {
+                        bgText: val("hbdBgText"),
+                        overlayText: val("hbdOverlayText"),
+                        sticker1: val("sticker1"),
+                        sticker2: val("sticker2"),
+                        photo: val("birthdayPhoto"),
+                        message: val("birthdayMessage")
+                    },
+                    gift: {
+                        boxTitle: val("giftBoxTitle"),
+                        revealedTitle: val("giftRevealedTitle"),
+                        revealedMessage: val("giftRevealedMessage"),
+                        revealPhoto: val("giftRevealPhoto")
+                    },
+                    music: {
+                        audioUrl: val("audioUrl"),
+                        lofiAudioUrl: val("lofiAudioUrl"),
+                        cdSongTitle: val("cdSongTitle"),
+                        cdSongSub: val("cdSongSub"),
+                        vinylCoverPhoto: val("vinylCoverPhoto")
+                    },
+                    balloonWishes: balloons,
+                    scratchCard: {
+                        editionText: val("scratchEdition"),
+                        scratchPhoto: val("scratchPhoto"),
+                        scratchCaption: val("scratchCaption")
+                    },
+                    gallery: gallery,
+                    secretLetter: {
+                        letterPassword: val("letterPassword"),
+                        passwordHint: val("passwordHint"),
+                        title: val("letterTitle"),
+                        content: val("letterContent"),
+                        locketLeft: val("locketLeft"),
+                        locketRight: val("locketRight"),
+                        locketCaption: val("locketCaption")
+                    },
+                    quizQuestions: quizQuestions,
+                    finale: {
+                        photo: val("finalePhoto"),
+                        badge: val("finaleBadge"),
+                        title: val("finaleTitle"),
+                        subtitle: val("finaleSubtitle"),
+                        message: val("finaleMessage"),
+                        signature: val("finaleSignature")
+                    },
+                    pageTransitions: keepDefaultCheckbox.checked ? "Keep Default" : val("customTransitionsText")
+                };
+            }
+
+            function formatReadableText(d) {
+                const lines = [
+                    "====================================================",
+                    "💖 CUSTOM SURPRISE WEBSITE — FILLED CLIENT DETAILS",
+                    "====================================================",
+                    "",
+                    "[1. BASIC DETAILS]",
+                    `• Recipient Name: ${d.basic.recipientName || "(Not filled)"}`,
+                    `• Sender Name: ${d.basic.senderName || "(Not filled)"}`,
+                    `• Occasion: ${d.basic.occasion}`,
+                    `• Monogram / Initials: ${d.basic.monogram}`,
+                    `• Special Date / Stamp: ${d.basic.stampNumber}`,
+                    "",
+                    "[2. COVER SCREEN (Page 0)]",
+                    `• Title: ${d.cover.proposalTitle}`,
+                    `• Subtitle: ${d.cover.proposalSubtitle}`,
+                    `• NO Button Jokes: ${d.cover.noJokes}`,
+                    "",
+                    "[3. COUNTDOWN (Page 1)]",
+                    `• Target Event Date: ${d.countdown.eventDate}`,
+                    `• Countdown Heading: ${d.countdown.countdownTitle}`,
+                    "",
+                    "[4. FILM REEL (Page 2)]",
+                    ...d.filmReel.map((f, idx) => `• Frame ${idx + 1}: Photo = ${f.image} | Caption = ${f.caption}`),
+                    `• Quote below Reel: ${d.filmQuote}`,
+                    "",
+                    "[5. CELEBRATION CARD (Page 3)]",
+                    `• Big Word: ${d.birthdayPage.bgText} | Overlay: ${d.birthdayPage.overlayText}`,
+                    `• Stickers: ${d.birthdayPage.sticker1} , ${d.birthdayPage.sticker2}`,
+                    `• Photo: ${d.birthdayPage.photo}`,
+                    `• Message: ${d.birthdayPage.message}`,
+                    "",
+                    "[6. GIFT BOX (Page 4)]",
+                    `• Tap Instruction: ${d.gift.boxTitle}`,
+                    `• Revealed Title: ${d.gift.revealedTitle}`,
+                    `• Revealed Message: ${d.gift.revealedMessage}`,
+                    `• Surprise Photo: ${d.gift.revealPhoto}`,
+                    "",
+                    "[7. MUSIC & VINYL (Background + Page 5)]",
+                    `• Background Song MP3: ${d.music.audioUrl}`,
+                    `• Vinyl Player Song MP3: ${d.music.lofiAudioUrl}`,
+                    `• Song Title: ${d.music.cdSongTitle}`,
+                    `• Song Subtitle: ${d.music.cdSongSub}`,
+                    `• Vinyl Cover Photo: ${d.music.vinylCoverPhoto}`,
+                    "",
+                    "[8. BALLOON WISHES (Page 6)]",
+                    ...d.balloonWishes.map(b => `• Balloon ${b.id}: ${b.title} — ${b.wish}${b.photo ? ` (Photo: ${b.photo})` : ""}`),
+                    "",
+                    "[9. SCRATCH CARD (Page 8)]",
+                    `• Foil Header: ${d.scratchCard.editionText}`,
+                    `• Hidden Photo: ${d.scratchCard.scratchPhoto}`,
+                    `• Caption: ${d.scratchCard.scratchCaption}`,
+                    "",
+                    "[10. MEMORY CAM POLAROIDS (Page 9)]",
+                    ...d.gallery.map(g => `• Memory ${g.slot}: Photo = ${g.image} | Chapter = ${g.date} | Caption = ${g.caption}`),
+                    "",
+                    "[11. SECRET LETTER & HEART LOCKET (Page 10)]",
+                    `• Passcode: ${d.secretLetter.letterPassword}`,
+                    `• Hint: ${d.secretLetter.passwordHint}`,
+                    `• Letter Title: ${d.secretLetter.title}`,
+                    `• Letter Content:\n${d.secretLetter.content}`,
+                    `• Locket Left Photo: ${d.secretLetter.locketLeft}`,
+                    `• Locket Right Photo: ${d.secretLetter.locketRight}`,
+                    `• Locket Caption: ${d.secretLetter.locketCaption}`,
+                    "",
+                    "[12. LOVE QUIZ (Page 11)]",
+                    ...d.quizQuestions.map((q, idx) =>
+                        `• Q${idx + 1}: ${q.question}\n  Options: A) ${q.options[0]} | B) ${q.options[1]} | C) ${q.options[2]}\n  Correct: Option ${["A", "B", "C"][q.correctIndex]} | Reply: ${q.message}`
+                    ),
+                    "",
+                    "[13. GRAND FINALE (Page 12)]",
+                    `• Background Photo: ${d.finale.photo}`,
+                    `• Badge: ${d.finale.badge}`,
+                    `• Title: ${d.finale.title}`,
+                    `• Subtitle: ${d.finale.subtitle}`,
+                    `• Message:\n${d.finale.message}`,
+                    `• Signature: ${d.finale.signature}`,
+                    "",
+                    "[14. DOOR TRANSITIONS]",
+                    `• ${d.pageTransitions}`,
+                    "===================================================="
+                ];
+                return lines.join("\n");
+            }
+
+            function downloadFile(filename, content, mime) {
+                const blob = new Blob([content], { type: mime });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                URL.revokeObjectURL(url);
+            }
+
+            function showOutput(text) {
+                const box = document.getElementById("outputPreview");
+                box.textContent = text;
+                box.classList.remove("hidden");
+                box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            }
+
+            document.getElementById("generateCopyBtn").addEventListener("click", async function () {
+                const text = formatReadableText(collectDataObject());
+                showOutput(text);
+                try {
+                    await navigator.clipboard.writeText(text);
+                    showToast("Copied filled form to clipboard!");
+                } catch (err) {
+                    showToast("Generated below — select & copy text.");
+                }
+            });
+
+            document.getElementById("downloadTxtBtn").addEventListener("click", function () {
+                const data = collectDataObject();
+                const text = formatReadableText(data);
+                showOutput(text);
+                const slug = (data.basic.recipientName || "client").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+                downloadFile(`surprise-details-${slug}.txt`, text, "text/plain;charset=utf-8");
+                showToast("Downloaded .TXT file!");
+            });
+
+            document.getElementById("downloadJsonBtn").addEventListener("click", function () {
+                const data = collectDataObject();
+                const json = JSON.stringify(data, null, 2);
+                showOutput(json);
+                const slug = (data.basic.recipientName || "client").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+                downloadFile(`surprise-details-${slug}.json`, json, "application/json;charset=utf-8");
+                showToast("Downloaded .JSON file!");
+            });
+
+            document.getElementById("fillSampleBtn").addEventListener("click", function () {
+                const sampleMap = {
+                    recipientName: "Santhosh",
+                    senderName: "Hashini",
+                    occasion: "Birthday",
+                    monogram: "H ♡ S",
+                    stampNumber: "1214",
+                    proposalTitle: "There is something my heart has been trying to tell you...",
+                    proposalSubtitle: "Forget everything around you for a few minutes.\nThis little journey was made with one heart, for another. 💖✨",
+                    eventDate: "2026-12-14T23:59",
+                    countdownTitle: "Some moments are worth waiting for... and this one is ours. ⏳💖",
+                    filmPhoto1: "photo1.jpeg", filmCap1: "The little beginning that became us",
+                    filmPhoto2: "photo2.jpeg", filmCap2: "Somewhere along the way, you became home",
+                    filmPhoto3: "photo3.jpeg", filmCap3: "Every moment became precious",
+                    hbdBgText: "HAPPY", hbdOverlayText: "birthday",
+                    sticker1: "MY KING 👑", sticker2: "MY ROCK 💖",
+                    birthdayPhoto: "photo8.jpeg",
+                    birthdayMessage: "Some people enter our lives and slowly become our favourite part of every day. Today, feel how deeply you are loved. 🌷💕",
+                    giftRevealedTitle: "You are the sweetest gift life ever gave me",
+                    giftRevealedMessage: "I could wrap a thousand gifts and still not find one that says what you mean to me. Always choosing you. 💗",
+                    giftRevealPhoto: "hero.jpeg",
+                    audioUrl: "Happy-Birthday.mp3",
+                    lofiAudioUrl: "Kaadhal-En-Kaviye.mp3",
+                    cdSongTitle: "A Song That Sounds Like Us",
+                    cdSongSub: "Every little note reminds me of you and everything in between. 🎵💕",
+                    vinylCoverPhoto: "photo11.jpeg",
+                    bTitle1: "I wish you peaceful days", bWish1: "I hope life is gentle with you.", bPhoto1: "photo6.jpeg",
+                    bTitle2: "I wish you always remember us", bWish2: "You never have to carry everything alone.", bPhoto2: "photo7.jpeg",
+                    bTitle3: "I wish you endless silly moments", bWish3: "A lifetime of our stupid jokes and smiles.",
+                    bTitle4: "I wish your dreams come true", bWish4: "Always clapping the loudest for you.",
+                    bTitle5: "I wish for more of us", bWish5: "Just more us. Forever.",
+                    scratchEdition: "SANTHOSH'S BIRTHDAY EDITION",
+                    scratchPhoto: "photo10.jpeg",
+                    scratchCaption: "Behind every layer is a reminder of us. 💛✨",
+                    gPhoto1: "photo4.jpeg", gDate1: "Chapter 1 — The Little Beginning", gCap1: "A simple moment my heart replays.",
+                    gPhoto2: "photo5.jpeg", gDate2: "Chapter 2 — When You Became Special", gCap2: "Somewhere between smiles, you became home.",
+                    gPhoto3: "photo6.jpeg", gDate3: "Chapter 3 — Our Little World", gCap3: "Simply creating our own story.",
+                    gPhoto4: "photo7.jpeg", gDate4: "Chapter 4 — The Everyday Us", gCap4: "You make ordinary feel magical.",
+                    gPhoto5: "photo8.jpeg", gDate5: "Chapter 5 — More Chapters To Come", gCap5: "I still see your hand in mine.",
+                    letterPassword: "143",
+                    passwordHint: "Hint: A tiny number that means a whole lot of love. 💖",
+                    letterTitle: "A Letter I Have Written a Hundred Times in My Heart",
+                    letterContent: "You came into my life so naturally, and somehow became my favourite person. I love you forever. ❤️",
+                    locketLeft: "photo10.jpeg", locketRight: "photo11.jpeg",
+                    locketCaption: "Two hearts, countless memories, one story. ❤️",
+                    qText1: "What is our little love code?", qOpt1_0: "143", qOpt1_1: "520", qOpt1_2: "831", qAns1: "0", qMsg1: "You know our secret language! ❤️",
+                    qText2: "Where would I choose to escape with you?", qOpt2_0: "A quiet beach", qOpt2_1: "A cosy hill station", qOpt2_2: "Anywhere with you", qAns2: "2", qMsg2: "Anywhere is perfect with you! 🥰",
+                    qText3: "Who is my favourite person?", qOpt3_0: "Hashini", qOpt3_1: "My pillow", qOpt3_2: "My phone", qAns3: "0", qMsg3: "Obviously me! 😂❤️",
+                    finalePhoto: "hero.jpeg",
+                    finaleBadge: "✨ FOREVER & ALWAYS • MADE WITH LOVE BY HASHINI ✨",
+                    finaleTitle: "For My Santhosh, With All My Love ❤️",
+                    finaleSubtitle: "If I could choose one person for all my tomorrows, I would still choose you...",
+                    finaleMessage: "Thank you for being part of my happiest memories. Yesterday, today, and tomorrow — I love you. ❤️♾️",
+                    finaleSignature: "Forever & Always Yours, Hashini 💕"
+                };
+
+                Object.entries(sampleMap).forEach(([id, value]) => {
+                    const el = document.getElementById(id);
+                    if (el) el.value = value;
+                });
+                showToast("Sample values filled!");
+            });
+
+            document.getElementById("clearFormBtn").addEventListener("click", function () {
+                document.getElementById("intakeForm").reset();
+                document.querySelectorAll(".thumb-preview").forEach(img => {
+                    img.src = "";
+                    img.style.display = "none";
+                });
+                customTransitionsBox.classList.add("hidden");
+                document.getElementById("outputPreview").classList.add("hidden");
+                showToast("Form cleared!");
+            });
+
+            document.getElementById("copyFormLinkBtn").addEventListener("click", async function () {
+                const btn = this;
+                const shareUrl = window.location.href.split("#")[0];
+                const originalHtml = btn.innerHTML;
+
+                function markCopied() {
+                    showToast("Form link copied to clipboard!");
+                    btn.innerHTML = "✅ Link Copied!";
+                    setTimeout(() => {
+                        btn.innerHTML = originalHtml;
+                    }, 1800);
+                }
+
+                try {
+                    if (navigator.clipboard && window.isSecureContext) {
+                        await navigator.clipboard.writeText(shareUrl);
+                        markCopied();
+                        return;
+                    }
+                } catch (err) {
+                    // Fallback below
+                }
+
+                const ta = document.createElement("textarea");
+                ta.value = shareUrl;
+                ta.style.position = "fixed";
+                ta.style.left = "-9999px";
+                document.body.appendChild(ta);
+                ta.focus();
+                ta.select();
+                try {
+                    document.execCommand("copy");
+                    markCopied();
+                } catch (err) {
+                    showToast("Could not copy link automatically.");
+                }
+                ta.remove();
+            });
+        })();
+    </script>
+</body>
+</html>
